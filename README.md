@@ -9,7 +9,7 @@ Die Übung läuft als statische Single-Page-Anwendung direkt im Browser, ohne Ba
 ## Inhalt
 
 - Fünf Unterrichtsszenarien: Dialog und kreatives Schreiben, kurze direkte Antworten, sparsame und schnelle Antworten, Mathematik und Logik, Allround-Einsatz.
-- Zehn in AIS.chat verfügbare Modelle (Stand Mai 2026): GPT-5 mini, GPT-5, GPT-5 nano, GPT-5.5, GPT-4o-mini, o3-mini, Llama-3.1-8B, Mistral Nemo Instruct, Llama-3.3-70B, GPT-4o.
+- Zehn in AIS.chat verfügbare Modelle (Stand Juni 2026): GPT-5.5, GPT-5 mini, GPT-5, GPT-5 nano, GPT-4o-mini, o3-mini, Llama-3.1-8B, Mistral Nemo Instruct, Llama-3.3-70B, Gemini 3.1 Lite.
 
 ## Einsatzkontext
 

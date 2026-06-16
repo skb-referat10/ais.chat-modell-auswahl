@@ -341,10 +341,6 @@ h2 {
           </div>
           <div class="model-description">Sehr schnell und günstig</div>
         </div>
-        <div class="model-item" data-model="gpt-4o">
-          <div class="model-name">GPT-4o</div>
-          <div class="model-description">Ein führendes Modell von OpenAI.</div>
-        </div>
         <div class="model-item" data-model="gpt-4o-mini">
           <div class="model-name">GPT-4o-mini</div>
           <div class="model-description">Eine verkleinerte Version von GPT-4o.</div>
@@ -365,21 +361,28 @@ h2 {
           <div class="model-name">Llama-3.1-8B</div>
           <div class="model-description">Effizient für leichtere Aufgaben.</div>
         </div>
+        <div class="model-item" data-model="gemini-3-1-lite">
+          <div class="model-name">
+            Gemini 3.1 Lite
+            <span class="model-badge">NEU</span>
+          </div>
+          <div class="model-description">Schnelles, ressourcenschonendes Modell von Google für den Allround-Einsatz</div>
+        </div>
       </div>
     </div>
   </div>
   <div class="footer-note">
-    Stand der Modellliste: Mai 2026. Quelle: AIS.chat (<a href="https://app.ais-chat.schule" target="_blank" rel="noopener">app.ais-chat.schule</a>).<br>
+    Stand der Modellliste: Juni 2026. Quelle: AIS.chat (<a href="https://app.ais-chat.schule" target="_blank" rel="noopener">app.ais-chat.schule</a>).<br>
     Erstellt von Martin Kurz, Hessische Lehrkräfteakademie. Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
   </div>
 </div>
 <script>
 const recommendations = {
-  dialog:   ['gpt-5-5', 'gpt-5', 'gpt-4o', 'llama-70b'],
-  kurz:     ['gpt-5-mini', 'gpt-4o-mini', 'llama-8b', 'mistral-nemo', 'gpt-5-nano'],
-  sparsam:  ['gpt-5-nano', 'mistral-nemo', 'gpt-5-mini', 'llama-8b'],
+  dialog:   ['gpt-5-5', 'gpt-5', 'llama-70b'],
+  kurz:     ['gpt-5-mini', 'gpt-4o-mini', 'llama-8b', 'mistral-nemo', 'gpt-5-nano', 'gemini-3-1-lite'],
+  sparsam:  ['gpt-5-nano', 'mistral-nemo', 'gpt-5-mini', 'llama-8b', 'gemini-3-1-lite'],
   logik:    ['gpt-5-5', 'gpt-5', 'o3-mini'],
-  allround: ['gpt-4o', 'gpt-5-mini', 'llama-70b', 'mistral-nemo']
+  allround: ['gpt-5-mini', 'llama-70b', 'mistral-nemo', 'gemini-3-1-lite']
 };
 
 document.addEventListener('DOMContentLoaded', function() {
