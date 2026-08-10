@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Interaktive Übung zur Auswahl des passenden KI-Sprachmodells für Unterrichtssettings in AIS.chat. Hessische Lehrkräfteakademie.">
+<meta name="description" content="Interaktive Übung zur Auswahl des passenden KI-Sprachmodells für Unterrichtssettings in AIS.chat. Referat 10, Der Senator für Kinder und Bildung, Bremen.">
 <title>Welches KI-Modell für welchen Einsatz? &middot; AIS.chat</title>
 <style>
 * {
@@ -168,9 +168,12 @@ h2 {
 .container:has(#scn-sparsam:checked)  [data-model="gpt-5-mini"],
 .container:has(#scn-sparsam:checked)  [data-model="llama-8b"],
 .container:has(#scn-sparsam:checked)  [data-model="gemini-3-1-lite"],
+.container:has(#scn-logik:checked)    [data-model="o3-mini"],
 .container:has(#scn-logik:checked)    [data-model="gpt-5-5"],
 .container:has(#scn-logik:checked)    [data-model="gpt-5"],
-.container:has(#scn-logik:checked)    [data-model="o3-mini"],
+.container:has(#scn-logik:checked)    [data-model="gpt-5-mini"],
+.container:has(#scn-logik:checked)    [data-model="claude-sonnet-4-6"],
+.container:has(#scn-logik:checked)    [data-model="gemini-3-1-lite"],
 .container:has(#scn-allround:checked) [data-model="gpt-5-mini"],
 .container:has(#scn-allround:checked) [data-model="llama-70b"],
 .container:has(#scn-allround:checked) [data-model="mistral-nemo"],
@@ -198,9 +201,12 @@ h2 {
 .container:has(#scn-sparsam:checked)  [data-model="gpt-5-mini"] .rec-badge,
 .container:has(#scn-sparsam:checked)  [data-model="llama-8b"] .rec-badge,
 .container:has(#scn-sparsam:checked)  [data-model="gemini-3-1-lite"] .rec-badge,
+.container:has(#scn-logik:checked)    [data-model="o3-mini"] .rec-badge,
 .container:has(#scn-logik:checked)    [data-model="gpt-5-5"] .rec-badge,
 .container:has(#scn-logik:checked)    [data-model="gpt-5"] .rec-badge,
-.container:has(#scn-logik:checked)    [data-model="o3-mini"] .rec-badge,
+.container:has(#scn-logik:checked)    [data-model="gpt-5-mini"] .rec-badge,
+.container:has(#scn-logik:checked)    [data-model="claude-sonnet-4-6"] .rec-badge,
+.container:has(#scn-logik:checked)    [data-model="gemini-3-1-lite"] .rec-badge,
 .container:has(#scn-allround:checked) [data-model="gpt-5-mini"] .rec-badge,
 .container:has(#scn-allround:checked) [data-model="llama-70b"] .rec-badge,
 .container:has(#scn-allround:checked) [data-model="mistral-nemo"] .rec-badge,
@@ -225,7 +231,10 @@ h2 {
   margin-bottom: 5px;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  /* Platz freihalten für das absolut positionierte "Empfohlen"-Badge */
+  padding-right: 105px;
 }
 .model-badge {
   background: #00BCD4;
@@ -242,7 +251,33 @@ h2 {
 .model-description {
   color: #666;
   font-size: 0.9rem;
-  line-height: 1.4;
+  line-height: 1.45;
+}
+/* Kennzeichnung der von AIS.chat als Reasoning-Modelle geführten Modelle */
+.reasoning-badge {
+  background: #EDE7F6;
+  color: #5E35B1;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+/* Konkreter Unterrichtsbezug je Modell */
+.model-use {
+  color: #555;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin-top: 7px;
+}
+.use-label {
+  font-weight: 600;
+  color: #667eea;
+}
+.section-hint {
+  color: #777;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin: -10px 0 18px;
 }
 .reset-button {
   display: inline-block;
@@ -284,7 +319,7 @@ h2 {
 .container:has(#scn-dialog:checked)   #recommendedCount::after { content: '4'; }
 .container:has(#scn-kurz:checked)     #recommendedCount::after { content: '6'; }
 .container:has(#scn-sparsam:checked)  #recommendedCount::after { content: '5'; }
-.container:has(#scn-logik:checked)    #recommendedCount::after { content: '3'; }
+.container:has(#scn-logik:checked)    #recommendedCount::after { content: '6'; }
 .container:has(#scn-allround:checked) #recommendedCount::after { content: '5'; }
 .footer-note {
   text-align: center;
@@ -380,67 +415,99 @@ h2 {
         <span class="icon">🎯</span>
         Verfügbare Modelle in AIS.chat
       </h2>
+      <p class="section-hint">
+        Alle Modelle laufen ausschließlich auf Servern in der EU, und Ihre Eingaben werden nicht zum Training verwendet.
+        Die Wahl ist also keine Datenschutzfrage, sondern eine didaktische. Das Blatt-Symbol (🌱) kennzeichnet besonders
+        ressourcenschonende Modelle, die Markierung „Reasoning“ jene, die Aufgaben Schritt für Schritt durchdenken.
+      </p>
       <div id="models-container">
         <div class="model-item" data-model="claude-sonnet-4-6">
           <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">
             Claude Sonnet 4.6
             <span class="model-badge">NEU</span>
+            <span class="reasoning-badge">Reasoning</span>
           </div>
-          <div class="model-description">Vielseitiges Spitzenmodell von Anthropic; besonders stark bei Dialog und Textarbeit</div>
+          <div class="model-description">Das sprachlich stärkste Modell der Liste: klare Formulierungen, abgewogene Argumentation, hält vorgegebene Rollen und Regeln zuverlässig durch.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> Feedback zu Aufsätzen, Rollenspiele mit Dialogpartnern, Erörterungen und Textinterpretation</div>
         </div>
         <div class="model-item" data-model="gpt-5-mini">
           <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">GPT-5 mini</div>
-          <div class="model-description">Schnell und kosten-effizient; Allrounder</div>
+          <div class="model-name">
+            GPT-5 mini
+            <span class="reasoning-badge">Reasoning</span>
+          </div>
+          <div class="model-description">Der Allrounder für den Regelbetrieb: denkt mehrschrittig, bleibt dabei aber schnell und sparsam genug für eine ganze Klasse.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> die Standardwahl im Unterricht, solange keine besondere Anforderung dagegen spricht</div>
         </div>
         <div class="model-item" data-model="gpt-5">
           <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">GPT-5</div>
-          <div class="model-description">Für komplexe Aufgaben, reasoning</div>
+          <div class="model-name">
+            GPT-5
+            <span class="reasoning-badge">Reasoning</span>
+          </div>
+          <div class="model-description">Deutlich gründlicher als GPT-5 mini, dafür langsamer und ressourcenintensiver. Hält auch bei langen, verschachtelten Aufgaben den Faden.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> Unterrichtsplanung, Materialerstellung, differenzierte Aufgabensätze</div>
         </div>
         <div class="model-item" data-model="gpt-5-nano">
           <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">
             GPT-5 nano
-            <span class="model-leaf" title="Energieeffizientes Modell">🌱</span>
+            <span class="model-leaf" title="Besonders ressourcenschonendes Modell">🌱</span>
           </div>
-          <div class="model-description">Sehr schnell und günstig</div>
+          <div class="model-description">Das schnellste und sparsamste Modell. Antwortet direkt statt in Denkschritten – bei mehrstufigen Aufgaben entsprechend fehleranfällig.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> Begriffs- und Vokabelabfragen, kurze Definitionen, schnelle Stundeneinstiege</div>
         </div>
         <div class="model-item" data-model="gpt-5-5">
           <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">GPT-5.5</div>
-          <div class="model-description">Teures, leistungsfähiges Modell für komplexe Aufgaben</div>
+          <div class="model-name">
+            GPT-5.5
+            <span class="reasoning-badge">Reasoning</span>
+          </div>
+          <div class="model-description">Das leistungsfähigste und teuerste Modell der Liste. Für Routinefragen klar überdimensioniert – der Mehrwert zeigt sich erst bei echten Denkaufgaben.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> anspruchsvolle Fachtexte, Klausurentwürfe, fachlich kniffelige Einzelfälle</div>
         </div>
         <div class="model-item" data-model="gpt-4o-mini">
           <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">GPT-4o-mini</div>
-          <div class="model-description">Eine verkleinerte Version von GPT-4o.</div>
+          <div class="model-description">Modell der Vorgänger-Generation von 2024: weiterhin schnell und brauchbar, sprachlich und fachlich aber merklich schwächer als die GPT-5-Reihe.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> bereits erprobte Prompts und Materialien, die auf dieses Modell abgestimmt sind</div>
         </div>
         <div class="model-item" data-model="o3-mini">
           <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">o3-mini</div>
-          <div class="model-description">Ideal für komplexe Aufgaben in Mathe/ Naturwissenschaften</div>
+          <div class="model-name">
+            o3-mini
+            <span class="reasoning-badge">Reasoning</span>
+          </div>
+          <div class="model-description">MINT-Spezialist: rechnet Aufgaben nachvollziehbar Schritt für Schritt durch und bemerkt eigene Fehler unterwegs. Bei kreativen Texten schwächer als die Allrounder.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> Mathe- und NaWi-Aufgaben, Rechenwege nachvollziehen und prüfen lassen</div>
         </div>
         <div class="model-item" data-model="llama-8b">
           <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">Llama-3.1-8B</div>
-          <div class="model-description">Effizient für leichtere Aufgaben.</div>
+          <div class="model-description">Kleines offenes Modell mit 8 Mrd. Parametern – sparsam und flott, liefert aber sichtbar einfachere und fehleranfälligere Antworten.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> einfache Aufgaben – und im direkten Vergleich mit Llama-3.3-70B erfahrbar zu machen, was Modellgröße bewirkt</div>
         </div>
         <div class="model-item" data-model="mistral-nemo">
           <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">Mistral Nemo Instruct</div>
-          <div class="model-description">multilingual, Open Source und effizient</div>
+          <div class="model-description">Europäisches Modell aus Frankreich unter der uneingeschränkt freien Apache-2.0-Lizenz. Zerlegt deutsche und romanische Texte besonders effizient, dadurch passen längere Textmengen in eine Anfrage.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> Fremdsprachen und Sprachförderung, längere deutsche Texte, Unterricht über digitale Souveränität</div>
         </div>
         <div class="model-item" data-model="llama-70b">
           <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">Llama-3.3-70B</div>
-          <div class="model-description">Ein leistungsstarkes, aktuelles Modell von Meta.</div>
+          <div class="model-description">Das leistungsstärkste offene Modell der Liste (70 Mrd. Parameter), speziell für Dialoge optimiert und nah an kommerziellen Modellen.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> Gespräche und Textarbeit, wenn bewusst ein offenes Modell zum Einsatz kommen soll</div>
         </div>
         <div class="model-item" data-model="gemini-3-1-lite">
           <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">Gemini 3.1 Lite</div>
-          <div class="model-description">Performantes Modell für alltägliche Aufgaben</div>
+          <div class="model-name">
+            Gemini 3.1 Lite
+            <span class="reasoning-badge">Reasoning</span>
+          </div>
+          <div class="model-description">Sehr schnell und sparsam bei riesigem Kontextfenster: erfasst ganze Lektüren oder umfangreiche Materialsammlungen in einer einzigen Anfrage.</div>
+          <div class="model-use"><span class="use-label">Gut für:</span> lange Texte zusammenfassen und vergleichen, große Materialmengen auswerten</div>
         </div>
       </div>
     </div>
