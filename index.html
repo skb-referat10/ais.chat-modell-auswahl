@@ -3,519 +3,534 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Interaktive Übung zur Auswahl des passenden KI-Sprachmodells für Unterrichtssettings in AIS.chat. Referat 10, Der Senator für Kinder und Bildung, Bremen.">
+<meta name="description" content="Interaktive Übersicht zur Auswahl des passenden KI-Sprachmodells für Unterrichtssettings in AIS.chat. Referat 10, Der Senator für Kinder und Bildung, Bremen.">
 <title>Welches KI-Modell für welchen Einsatz? &middot; AIS.chat</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ============================================================
+   Design-Tokens
+   ============================================================ */
+:root {
+  --accent:        #4f46e5;
+  --accent-soft:   #eef0ff;
+  --accent-line:   #c7cbff;
+  --good:          #047857;
+  --good-soft:     #e7f6ef;
+  --good-line:     #86dcb8;
+
+  --bg:            #f4f4f8;
+  --surface:       #ffffff;
+  --surface-2:     #fafafd;
+  --ink:           #17172b;
+  --ink-2:         #4a4a63;
+  --ink-3:         #71718c;
+  --line:          #e3e3ec;
+
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 8px;
+
+  /* Schrift skaliert mit Breite UND Höhe, damit die Seite ohne
+     Scrollen auskommt und trotzdem großzügig lesbar bleibt. */
+  --pad: clamp(0.75rem, 1.4vh, 1.5rem);
 }
+html {
+  font-size: clamp(13px, 0.6vw + 0.85vh, 19px);
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent:      #a5b4fc;
+    --accent-soft: #232445;
+    --accent-line: #454686;
+    --good:        #6ee7b7;
+    --good-soft:   #10291f;
+    --good-line:   #276b4f;
+
+    --bg:          #0e0e18;
+    --surface:     #181826;
+    --surface-2:   #1e1e2e;
+    --ink:         #f2f2f8;
+    --ink-2:       #b9b9cd;
+    --ink-3:       #8a8aa3;
+    --line:        #2c2c40;
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-  padding: 20px;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable',
+               'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  height: 100%;
+  overflow: hidden;                 /* kein Seiten-Scroll */
+  line-height: 1.45;
 }
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  overflow: hidden;
-}
+html { height: 100%; }
+
 /* Versteckte Steuer-Radios — Basis der CSS-only-Interaktivität */
-.scn-radio {
-  display: none;
+.ctl { position: absolute; opacity: 0; pointer-events: none; }
+
+/* ============================================================
+   Grundgerüst: Kopf / Inhalt / Fuß auf genau eine Bildschirmhöhe
+   ============================================================ */
+.app {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--pad);
+  padding: var(--pad);
 }
-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 30px;
-  text-align: center;
+
+/* ---------- Kopfzeile ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem var(--pad);
+  padding: 0.85rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.brand { display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+.logo {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.5rem; height: 2.5rem;
+  font-size: 1.3rem;
+  border-radius: var(--r-md);
+  background: linear-gradient(140deg, #6366f1, #a855f7);
 }
 h1 {
-  font-size: 2rem;
-  margin-bottom: 10px;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  font-size: 1.45rem;
+  font-weight: 680;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
 }
-.subtitle {
-  font-size: 1.1rem;
-  opacity: 0.95;
-}
-.info-box {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-radius: 15px;
-  padding: 20px;
-  margin: 30px;
-  margin-bottom: 0;
-  text-align: center;
-}
-.info-box h3 {
-  margin-bottom: 10px;
-  font-size: 1.2rem;
-}
-.info-box p {
-  line-height: 1.6;
-  opacity: 0.95;
-}
-.main-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  padding: 30px;
-}
-@media (max-width: 768px) {
-  .main-content {
-    grid-template-columns: 1fr;
-  }
-  h1 {
-    font-size: 1.5rem;
-  }
-}
-.scenarios-section {
-  background: #f8f9fa;
-  border-radius: 15px;
-  padding: 25px;
-}
-.models-section {
-  background: #f8f9fa;
-  border-radius: 15px;
-  padding: 25px;
-}
-h2 {
-  color: #333;
-  margin-bottom: 20px;
-  font-size: 1.4rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.icon {
-  width: 30px;
-  height: 30px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: bold;
-}
-.scenario-card {
+.sub { color: var(--ink-3); font-size: 0.86rem; margin-top: 0.1rem; }
+
+.metrics { display: flex; align-items: center; gap: 1.4rem; }
+.metric { text-align: right; line-height: 1.1; }
+.metric b {
   display: block;
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 15px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.metric span { font-size: 0.74rem; color: var(--ink-3); }
+.metric.hl b { color: var(--good); }
+
+/* Anzahl empfohlener Modelle je Szenario */
+#recCount::after { content: '—'; color: var(--ink-3); }
+.app:has(#scn-dialog:checked)   #recCount::after { content: '4'; color: var(--good); }
+.app:has(#scn-kurz:checked)     #recCount::after { content: '6'; color: var(--good); }
+.app:has(#scn-sparsam:checked)  #recCount::after { content: '5'; color: var(--good); }
+.app:has(#scn-logik:checked)    #recCount::after { content: '6'; color: var(--good); }
+.app:has(#scn-allround:checked) #recCount::after { content: '5'; color: var(--good); }
+
+.reset {
   cursor: pointer;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-.scenario-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-/* Ausgewähltes Szenario hervorheben (CSS-only via :has) */
-.container:has(#scn-dialog:checked)   .scenario-card[for="scn-dialog"],
-.container:has(#scn-kurz:checked)     .scenario-card[for="scn-kurz"],
-.container:has(#scn-sparsam:checked)  .scenario-card[for="scn-sparsam"],
-.container:has(#scn-logik:checked)    .scenario-card[for="scn-logik"],
-.container:has(#scn-allround:checked) .scenario-card[for="scn-allround"] {
-  border-color: #667eea;
-  background: linear-gradient(to right, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
-}
-.scenario-title {
+  font-size: 0.82rem;
   font-weight: 600;
-  color: #333;
-  margin-bottom: 8px;
-  font-size: 1.1rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  transition: border-color .18s, color .18s;
+  white-space: nowrap;
 }
-.scenario-description {
-  color: #666;
-  font-size: 0.95rem;
-  line-height: 1.5;
+.reset:hover { color: var(--accent); border-color: var(--accent-line); }
+
+/* ---------- Zwei Spalten ---------- */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 2.12fr);
+  gap: var(--pad);
+  min-height: 0;
 }
-.model-item {
-  background: white;
-  border-radius: 12px;
-  padding: 15px;
-  margin-bottom: 12px;
-  transition: all 0.3s ease;
-  opacity: 0.3;
-  transform: scale(0.95);
-  border: 2px solid #e0e0e0;
-  position: relative;
-  overflow: hidden;
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 0.7rem;
 }
-/* Empfohlene Modelle je Szenario hervorheben (CSS-only via :has) */
-.container:has(#scn-dialog:checked)   [data-model="claude-sonnet-4-6"],
-.container:has(#scn-allround:checked) [data-model="claude-sonnet-4-6"],
-.container:has(#scn-dialog:checked)   [data-model="gpt-5-5"],
-.container:has(#scn-dialog:checked)   [data-model="gpt-5"],
-.container:has(#scn-dialog:checked)   [data-model="llama-70b"],
-.container:has(#scn-kurz:checked)     [data-model="gpt-5-mini"],
-.container:has(#scn-kurz:checked)     [data-model="gpt-4o-mini"],
-.container:has(#scn-kurz:checked)     [data-model="llama-8b"],
-.container:has(#scn-kurz:checked)     [data-model="mistral-nemo"],
-.container:has(#scn-kurz:checked)     [data-model="gpt-5-nano"],
-.container:has(#scn-kurz:checked)     [data-model="gemini-3-1-lite"],
-.container:has(#scn-sparsam:checked)  [data-model="gpt-5-nano"],
-.container:has(#scn-sparsam:checked)  [data-model="mistral-nemo"],
-.container:has(#scn-sparsam:checked)  [data-model="gpt-5-mini"],
-.container:has(#scn-sparsam:checked)  [data-model="llama-8b"],
-.container:has(#scn-sparsam:checked)  [data-model="gemini-3-1-lite"],
-.container:has(#scn-logik:checked)    [data-model="o3-mini"],
-.container:has(#scn-logik:checked)    [data-model="gpt-5-5"],
-.container:has(#scn-logik:checked)    [data-model="gpt-5"],
-.container:has(#scn-logik:checked)    [data-model="gpt-5-mini"],
-.container:has(#scn-logik:checked)    [data-model="claude-sonnet-4-6"],
-.container:has(#scn-logik:checked)    [data-model="gemini-3-1-lite"],
-.container:has(#scn-allround:checked) [data-model="gpt-5-mini"],
-.container:has(#scn-allround:checked) [data-model="llama-70b"],
-.container:has(#scn-allround:checked) [data-model="mistral-nemo"],
-.container:has(#scn-allround:checked) [data-model="gemini-3-1-lite"] {
-  opacity: 1;
-  transform: scale(1);
-  border-color: #4CAF50;
-  background: linear-gradient(to right, rgba(76, 175, 80, 0.05), rgba(76, 175, 80, 0.1));
-  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+.panel-title {
+  display: flex; align-items: baseline; gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-left: 0.2rem;
 }
-/* "Empfohlen"-Badge für dieselben Kombinationen */
-.container:has(#scn-dialog:checked)   [data-model="claude-sonnet-4-6"] .rec-badge,
-.container:has(#scn-allround:checked) [data-model="claude-sonnet-4-6"] .rec-badge,
-.container:has(#scn-dialog:checked)   [data-model="gpt-5-5"] .rec-badge,
-.container:has(#scn-dialog:checked)   [data-model="gpt-5"] .rec-badge,
-.container:has(#scn-dialog:checked)   [data-model="llama-70b"] .rec-badge,
-.container:has(#scn-kurz:checked)     [data-model="gpt-5-mini"] .rec-badge,
-.container:has(#scn-kurz:checked)     [data-model="gpt-4o-mini"] .rec-badge,
-.container:has(#scn-kurz:checked)     [data-model="llama-8b"] .rec-badge,
-.container:has(#scn-kurz:checked)     [data-model="mistral-nemo"] .rec-badge,
-.container:has(#scn-kurz:checked)     [data-model="gpt-5-nano"] .rec-badge,
-.container:has(#scn-kurz:checked)     [data-model="gemini-3-1-lite"] .rec-badge,
-.container:has(#scn-sparsam:checked)  [data-model="gpt-5-nano"] .rec-badge,
-.container:has(#scn-sparsam:checked)  [data-model="mistral-nemo"] .rec-badge,
-.container:has(#scn-sparsam:checked)  [data-model="gpt-5-mini"] .rec-badge,
-.container:has(#scn-sparsam:checked)  [data-model="llama-8b"] .rec-badge,
-.container:has(#scn-sparsam:checked)  [data-model="gemini-3-1-lite"] .rec-badge,
-.container:has(#scn-logik:checked)    [data-model="o3-mini"] .rec-badge,
-.container:has(#scn-logik:checked)    [data-model="gpt-5-5"] .rec-badge,
-.container:has(#scn-logik:checked)    [data-model="gpt-5"] .rec-badge,
-.container:has(#scn-logik:checked)    [data-model="gpt-5-mini"] .rec-badge,
-.container:has(#scn-logik:checked)    [data-model="claude-sonnet-4-6"] .rec-badge,
-.container:has(#scn-logik:checked)    [data-model="gemini-3-1-lite"] .rec-badge,
-.container:has(#scn-allround:checked) [data-model="gpt-5-mini"] .rec-badge,
-.container:has(#scn-allround:checked) [data-model="llama-70b"] .rec-badge,
-.container:has(#scn-allround:checked) [data-model="mistral-nemo"] .rec-badge,
-.container:has(#scn-allround:checked) [data-model="gemini-3-1-lite"] .rec-badge {
-  display: block;
+.panel-title em {
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.85rem;
 }
-.rec-badge {
-  display: none;
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  background: #4CAF50;
-  color: white;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: bold;
+
+/* ---------- Szenarien ---------- */
+.scn-list {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.55rem;
+  min-height: 0;
+  flex: 1;
+}
+.scn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  cursor: pointer;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: border-color .18s, background .18s, transform .18s;
+}
+.scn:hover { border-color: var(--accent-line); transform: translateX(2px); }
+.scn-name {
+  font-size: 1rem;
+  font-weight: 620;
+  letter-spacing: -0.012em;
+  display: flex; align-items: center; gap: 0.45rem;
+}
+.scn-desc { font-size: 0.82rem; color: var(--ink-3); }
+
+/* ausgewähltes Szenario */
+.app:has(#scn-dialog:checked)   .scn[for="scn-dialog"],
+.app:has(#scn-kurz:checked)     .scn[for="scn-kurz"],
+.app:has(#scn-sparsam:checked)  .scn[for="scn-sparsam"],
+.app:has(#scn-logik:checked)    .scn[for="scn-logik"],
+.app:has(#scn-allround:checked) .scn[for="scn-allround"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.app:has(#scn-dialog:checked)   .scn[for="scn-dialog"]   .scn-desc,
+.app:has(#scn-kurz:checked)     .scn[for="scn-kurz"]     .scn-desc,
+.app:has(#scn-sparsam:checked)  .scn[for="scn-sparsam"]  .scn-desc,
+.app:has(#scn-logik:checked)    .scn[for="scn-logik"]    .scn-desc,
+.app:has(#scn-allround:checked) .scn[for="scn-allround"] .scn-desc { color: var(--ink-2); }
+
+/* ---------- Modell-Raster: 11 Modelle + 1 Hinweiskarte = 2 × 6 ---------- */
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.55rem;
+  min-height: 0;
+  flex: 1;
+}
+.model {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.22rem;
+  padding: 0.6rem 0.85rem;
+  min-width: 0;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: opacity .22s, border-color .22s, background .22s;
+  opacity: 0.44;
+}
+.model-head {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 0.4rem;
+  min-width: 0;
 }
 .model-name {
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 5px;
+  font-size: 0.98rem;
+  font-weight: 640;
+  letter-spacing: -0.012em;
+}
+.model-desc { font-size: 0.83rem; color: var(--ink-2); }
+.model-use  { font-size: 0.79rem; color: var(--ink-3); }
+.model-use b { color: var(--accent); font-weight: 600; }
+
+.tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.14rem 0.42rem;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+.tag-new  { background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .tag-new { color: #17172b; } }
+.tag-reas { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
+.leaf { font-size: 0.85rem; }
+
+.pick {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 0.22rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--good);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .22s;
+}
+
+/* empfohlene Modelle je Szenario — data-for listet die passenden Szenarien */
+.app:has(#scn-dialog:checked)   .model[data-for~="dialog"],
+.app:has(#scn-kurz:checked)     .model[data-for~="kurz"],
+.app:has(#scn-sparsam:checked)  .model[data-for~="sparsam"],
+.app:has(#scn-logik:checked)    .model[data-for~="logik"],
+.app:has(#scn-allround:checked) .model[data-for~="allround"] {
+  opacity: 1;
+  background: var(--good-soft);
+  border-color: var(--good-line);
+}
+.app:has(#scn-dialog:checked)   .model[data-for~="dialog"]   .pick,
+.app:has(#scn-kurz:checked)     .model[data-for~="kurz"]     .pick,
+.app:has(#scn-sparsam:checked)  .model[data-for~="sparsam"]  .pick,
+.app:has(#scn-logik:checked)    .model[data-for~="logik"]    .pick,
+.app:has(#scn-allround:checked) .model[data-for~="allround"] .pick { opacity: 1; }
+
+/* Ausgangszustand: noch nichts gewählt → alle Modelle normal lesbar */
+.app:has(#scn-none:checked) .model { opacity: 1; }
+
+/* Hinweiskarte füllt die zwölfte Rasterzelle */
+.note {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px dashed var(--line);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+.note b { color: var(--ink-2); font-weight: 600; }
+
+/* ---------- Fußzeile ---------- */
+.foot {
+  display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  /* Platz freihalten für das absolut positionierte "Empfohlen"-Badge */
-  padding-right: 105px;
+  justify-content: space-between;
+  gap: 0.3rem 1.2rem;
+  padding: 0 0.5rem;
+  font-size: 0.72rem;
+  color: var(--ink-3);
 }
-.model-badge {
-  background: #00BCD4;
-  color: white;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: bold;
+.foot a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line); }
+.foot a:hover { color: var(--accent); border-color: var(--accent-line); }
+
+/* ============================================================
+   Kleine Bildschirme: hier ist Scrollen ehrlicher als Winzschrift
+   ============================================================ */
+@media (max-width: 900px), (max-height: 600px) {
+  body { overflow: auto; }
+  html { font-size: clamp(14px, 2.9vw, 17px); }
+  .app { height: auto; min-height: 100dvh; }
+  .main { grid-template-columns: 1fr; }
+  .model-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .scn-list { grid-auto-rows: auto; }
+  .metrics { width: 100%; justify-content: flex-start; }
+  .metric { text-align: left; }
 }
-.model-leaf {
-  color: #4CAF50;
-  font-size: 1rem;
-}
-.model-description {
-  color: #666;
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-/* Kennzeichnung der von AIS.chat als Reasoning-Modelle geführten Modelle */
-.reasoning-badge {
-  background: #EDE7F6;
-  color: #5E35B1;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.7rem;
-  font-weight: bold;
-}
-/* Konkreter Unterrichtsbezug je Modell */
-.model-use {
-  color: #555;
-  font-size: 0.85rem;
-  line-height: 1.45;
-  margin-top: 7px;
-}
-.use-label {
-  font-weight: 600;
-  color: #667eea;
-}
-.section-hint {
-  color: #777;
-  font-size: 0.82rem;
-  line-height: 1.5;
-  margin: -10px 0 18px;
-}
-.reset-button {
-  display: inline-block;
-  background: white;
-  color: #667eea;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 15px;
-}
-.reset-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-}
-.stats {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,0.3);
-}
-.stat-item {
-  text-align: center;
-}
-.stat-number {
-  font-size: 2rem;
-  font-weight: bold;
-  display: block;
-}
-.stat-label {
-  font-size: 0.9rem;
-  opacity: 0.9;
-}
-/* Anzahl empfohlener Modelle je Szenario (CSS-only via :has) */
-#recommendedCount::after { content: '0'; }
-.container:has(#scn-dialog:checked)   #recommendedCount::after { content: '4'; }
-.container:has(#scn-kurz:checked)     #recommendedCount::after { content: '6'; }
-.container:has(#scn-sparsam:checked)  #recommendedCount::after { content: '5'; }
-.container:has(#scn-logik:checked)    #recommendedCount::after { content: '6'; }
-.container:has(#scn-allround:checked) #recommendedCount::after { content: '5'; }
-.footer-note {
-  text-align: center;
-  padding: 20px 30px 25px;
-  color: #888;
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-.footer-note a {
-  color: #667eea;
-  text-decoration: none;
-}
-.footer-note a:hover {
-  text-decoration: underline;
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
 </style>
 </head>
 <body>
-<div class="container">
-  <!-- Steuer-Radios: eines pro Szenario, plus "keins" für Reset -->
-  <input type="radio" name="scenario" id="scn-none" class="scn-radio" checked>
-  <input type="radio" name="scenario" id="scn-dialog" class="scn-radio">
-  <input type="radio" name="scenario" id="scn-kurz" class="scn-radio">
-  <input type="radio" name="scenario" id="scn-sparsam" class="scn-radio">
-  <input type="radio" name="scenario" id="scn-logik" class="scn-radio">
-  <input type="radio" name="scenario" id="scn-allround" class="scn-radio">
+<div class="app">
+  <!-- Steuer-Radios: eines pro Szenario, plus "keins" für Zurücksetzen -->
+  <input type="radio" name="scenario" id="scn-none"     class="ctl" checked>
+  <input type="radio" name="scenario" id="scn-dialog"   class="ctl">
+  <input type="radio" name="scenario" id="scn-kurz"     class="ctl">
+  <input type="radio" name="scenario" id="scn-sparsam"  class="ctl">
+  <input type="radio" name="scenario" id="scn-logik"    class="ctl">
+  <input type="radio" name="scenario" id="scn-allround" class="ctl">
 
-  <header>
-    <h1>🤖 Welches KI-Modell für welchen Einsatz?</h1>
-    <p class="subtitle">Finden Sie das passende Sprachmodell für Ihr Unterrichtssetting in AIS.chat.</p>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🤖</span>
+      <div>
+        <h1>Welches KI-Modell für welchen Einsatz?</h1>
+        <p class="sub">Wählen Sie ein Unterrichtsszenario — passende Sprachmodelle in AIS.chat werden hervorgehoben.</p>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>11</b><span>Modelle</span></div>
+      <div class="metric hl"><b id="recCount"></b><span>empfohlen</span></div>
+      <label class="reset" for="scn-none">Zurücksetzen</label>
+    </div>
   </header>
-  <div class="info-box">
-    <h3>💡 So funktioniert's</h3>
-    <p>
-      Wählen Sie links ein Unterrichtsszenario aus, und die passenden KI-Modelle werden rechts hervorgehoben.
-      Jedes Modell hat seine Stärken. Nutzen Sie diese Übersicht, um das geeignete Modell für Ihre Anforderungen zu finden.
-    </p>
-    <label class="reset-button" for="scn-none">Auswahl zurücksetzen</label>
-    <div class="stats">
-      <div class="stat-item">
-        <span class="stat-number" id="totalModels">11</span>
-        <span class="stat-label">Modelle verfügbar</span>
+
+  <main class="main">
+    <section class="panel">
+      <h2 class="panel-title">Szenario</h2>
+      <div class="scn-list">
+        <label class="scn" for="scn-dialog">
+          <span class="scn-name">🗣️ Dialog &amp; Kreatives Schreiben</span>
+          <span class="scn-desc">Ausdruck, Struktur und Stil stehen im Vordergrund.</span>
+        </label>
+        <label class="scn" for="scn-kurz">
+          <span class="scn-name">⚡ Kurz &amp; Direkt</span>
+          <span class="scn-desc">Schnelle Antworten auf Sachfragen und Definitionen.</span>
+        </label>
+        <label class="scn" for="scn-sparsam">
+          <span class="scn-name">🌱 Sparsam &amp; Schnell</span>
+          <span class="scn-desc">Ressourcen schonen, etwa für kurze Feedbacks.</span>
+        </label>
+        <label class="scn" for="scn-logik">
+          <span class="scn-name">🧮 Mathematik &amp; Logik</span>
+          <span class="scn-desc">Nachvollziehbare Denk- und Rechenwege.</span>
+        </label>
+        <label class="scn" for="scn-allround">
+          <span class="scn-name">🎯 Allround-Einsatz</span>
+          <span class="scn-desc">Vielseitige Aufgaben ohne besondere Anforderung.</span>
+        </label>
       </div>
-      <div class="stat-item">
-        <span class="stat-number" id="recommendedCount"></span>
-        <span class="stat-label">Empfohlen</span>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">Modelle in AIS.chat <em>Stand August 2026</em></h2>
+      <div class="model-grid">
+
+        <div class="model" data-for="dialog logik allround">
+          <div class="model-head">
+            <span class="model-name">Claude Sonnet 4.6</span>
+            <span class="tag tag-new">NEU</span>
+            <span class="tag tag-reas">Reasoning</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Sprachlich am stärksten; hält vorgegebene Rollen und Regeln zuverlässig durch.</div>
+          <div class="model-use"><b>Gut für:</b> Aufsatz-Feedback, Rollenspiele, Textinterpretation</div>
+        </div>
+
+        <div class="model" data-for="kurz sparsam logik allround">
+          <div class="model-head">
+            <span class="model-name">GPT-5 mini</span>
+            <span class="tag tag-reas">Reasoning</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Denkt mehrschrittig, bleibt aber schnell und sparsam genug für eine ganze Klasse.</div>
+          <div class="model-use"><b>Gut für:</b> die Standardwahl im Unterricht</div>
+        </div>
+
+        <div class="model" data-for="dialog logik">
+          <div class="model-head">
+            <span class="model-name">GPT-5</span>
+            <span class="tag tag-reas">Reasoning</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Gründlicher als GPT-5 mini, dafür langsamer und ressourcenintensiver.</div>
+          <div class="model-use"><b>Gut für:</b> Unterrichtsplanung, Materialerstellung</div>
+        </div>
+
+        <div class="model" data-for="kurz sparsam">
+          <div class="model-head">
+            <span class="model-name">GPT-5 nano</span>
+            <span class="leaf" title="Besonders ressourcenschonendes Modell">🌱</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Das schnellste und sparsamste Modell — antwortet direkt statt in Denkschritten.</div>
+          <div class="model-use"><b>Gut für:</b> Begriffe, Vokabeln, kurze Definitionen</div>
+        </div>
+
+        <div class="model" data-for="dialog logik">
+          <div class="model-head">
+            <span class="model-name">GPT-5.5</span>
+            <span class="tag tag-reas">Reasoning</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Höchste Leistung, höchste Kosten. Für Routinefragen überdimensioniert.</div>
+          <div class="model-use"><b>Gut für:</b> schwierige Fachtexte, Klausurentwürfe</div>
+        </div>
+
+        <div class="model" data-for="kurz">
+          <div class="model-head">
+            <span class="model-name">GPT-4o-mini</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Vorgänger-Generation von 2024: solide, aber schwächer als die GPT-5-Reihe.</div>
+          <div class="model-use"><b>Gut für:</b> bereits erprobte Prompts und Materialien</div>
+        </div>
+
+        <div class="model" data-for="logik">
+          <div class="model-head">
+            <span class="model-name">o3-mini</span>
+            <span class="tag tag-reas">Reasoning</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">MINT-Spezialist: rechnet nachvollziehbar Schritt für Schritt und findet eigene Fehler.</div>
+          <div class="model-use"><b>Gut für:</b> Mathe- und NaWi-Aufgaben, Rechenwege prüfen</div>
+        </div>
+
+        <div class="model" data-for="kurz sparsam">
+          <div class="model-head">
+            <span class="model-name">Llama-3.1-8B</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Kleines offenes Modell (8 Mrd. Parameter): sparsam, aber sichtbar einfachere Antworten.</div>
+          <div class="model-use"><b>Gut für:</b> einfache Aufgaben, Vergleich mit dem 70B-Modell</div>
+        </div>
+
+        <div class="model" data-for="kurz sparsam allround">
+          <div class="model-head">
+            <span class="model-name">Mistral Nemo Instruct</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Europäisch, Apache-2.0-frei; zerlegt deutsche Texte besonders token-effizient.</div>
+          <div class="model-use"><b>Gut für:</b> Sprachförderung, längere deutsche Texte</div>
+        </div>
+
+        <div class="model" data-for="dialog allround">
+          <div class="model-head">
+            <span class="model-name">Llama-3.3-70B</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Das stärkste offene Modell der Liste (70 Mrd. Parameter), auf Dialog optimiert.</div>
+          <div class="model-use"><b>Gut für:</b> Gespräche, wenn ein offenes Modell gewünscht ist</div>
+        </div>
+
+        <div class="model" data-for="kurz sparsam logik allround">
+          <div class="model-head">
+            <span class="model-name">Gemini 3.1 Lite</span>
+            <span class="tag tag-reas">Reasoning</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Riesiges Kontextfenster (über 1 Mio. Token) bei sehr hohem Tempo.</div>
+          <div class="model-use"><b>Gut für:</b> ganze Lektüren zusammenfassen und vergleichen</div>
+        </div>
+
+        <aside class="note">
+          <div><b>🌱 ressourcenschonend</b> · <b>Reasoning</b> = denkt Schritt für Schritt</div>
+          <div>Alle Modelle laufen auf Servern in der EU, Eingaben werden nicht zum Training genutzt — die Wahl ist didaktisch, nicht datenschutzrechtlich.</div>
+        </aside>
+
       </div>
-      <div class="stat-item">
-        <span class="stat-number" id="scenarioCount">5</span>
-        <span class="stat-label">Szenarien</span>
-      </div>
-    </div>
-  </div>
-  <div class="main-content">
-    <div class="scenarios-section">
-      <h2>
-        <span class="icon">📚</span>
-        Wählen Sie Ihr Unterrichtsszenario
-      </h2>
-      <label class="scenario-card" for="scn-dialog">
-        <div class="scenario-title">🗣️ Dialog &amp; Kreatives Schreiben</div>
-        <div class="scenario-description">
-          Komplexe Unterrichtsszenarien, Dialogpartner, kreative Texte. Hier sind Ausdruck, Struktur und Stil wichtig.
-        </div>
-      </label>
-      <label class="scenario-card" for="scn-kurz">
-        <div class="scenario-title">⚡ Kurz &amp; Direkt</div>
-        <div class="scenario-description">
-          Schnelle Antworten auf Schülerfragen, Definitionen, Vokabelhilfen. Kleine, schnell reagierende Modelle genügen.
-        </div>
-      </label>
-      <label class="scenario-card" for="scn-sparsam">
-        <div class="scenario-title">💾 Sparsam &amp; Schnell</div>
-        <div class="scenario-description">
-          Bei begrenzten Ressourcen oder für kurze Feedbacks. Ressourcenschonende, effiziente Modelle sind ideal. Das Blatt-Symbol (🌱) im AIS.chat-UI kennzeichnet besonders sparsame Modelle.
-        </div>
-      </label>
-      <label class="scenario-card" for="scn-logik">
-        <div class="scenario-title">🧮 Mathematik &amp; Logik</div>
-        <div class="scenario-description">
-          Transparentes, schrittweises Denken für Mathematik und Naturwissenschaften. Zeigt Denkwege nachvollziehbar.
-        </div>
-      </label>
-      <label class="scenario-card" for="scn-allround">
-        <div class="scenario-title">🎯 Allround-Einsatz</div>
-        <div class="scenario-description">
-          Vielseitige Aufgaben ohne spezielle Anforderungen. Ausgewogene Modelle für den täglichen Einsatz.
-        </div>
-      </label>
-    </div>
-    <div class="models-section">
-      <h2>
-        <span class="icon">🎯</span>
-        Verfügbare Modelle in AIS.chat
-      </h2>
-      <p class="section-hint">
-        Alle Modelle laufen ausschließlich auf Servern in der EU, und Ihre Eingaben werden nicht zum Training verwendet.
-        Die Wahl ist also keine Datenschutzfrage, sondern eine didaktische. Das Blatt-Symbol (🌱) kennzeichnet besonders
-        ressourcenschonende Modelle, die Markierung „Reasoning“ jene, die Aufgaben Schritt für Schritt durchdenken.
-      </p>
-      <div id="models-container">
-        <div class="model-item" data-model="claude-sonnet-4-6">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">
-            Claude Sonnet 4.6
-            <span class="model-badge">NEU</span>
-            <span class="reasoning-badge">Reasoning</span>
-          </div>
-          <div class="model-description">Das sprachlich stärkste Modell der Liste: klare Formulierungen, abgewogene Argumentation, hält vorgegebene Rollen und Regeln zuverlässig durch.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> Feedback zu Aufsätzen, Rollenspiele mit Dialogpartnern, Erörterungen und Textinterpretation</div>
-        </div>
-        <div class="model-item" data-model="gpt-5-mini">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">
-            GPT-5 mini
-            <span class="reasoning-badge">Reasoning</span>
-          </div>
-          <div class="model-description">Der Allrounder für den Regelbetrieb: denkt mehrschrittig, bleibt dabei aber schnell und sparsam genug für eine ganze Klasse.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> die Standardwahl im Unterricht, solange keine besondere Anforderung dagegen spricht</div>
-        </div>
-        <div class="model-item" data-model="gpt-5">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">
-            GPT-5
-            <span class="reasoning-badge">Reasoning</span>
-          </div>
-          <div class="model-description">Deutlich gründlicher als GPT-5 mini, dafür langsamer und ressourcenintensiver. Hält auch bei langen, verschachtelten Aufgaben den Faden.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> Unterrichtsplanung, Materialerstellung, differenzierte Aufgabensätze</div>
-        </div>
-        <div class="model-item" data-model="gpt-5-nano">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">
-            GPT-5 nano
-            <span class="model-leaf" title="Besonders ressourcenschonendes Modell">🌱</span>
-          </div>
-          <div class="model-description">Das schnellste und sparsamste Modell. Antwortet direkt statt in Denkschritten – bei mehrstufigen Aufgaben entsprechend fehleranfällig.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> Begriffs- und Vokabelabfragen, kurze Definitionen, schnelle Stundeneinstiege</div>
-        </div>
-        <div class="model-item" data-model="gpt-5-5">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">
-            GPT-5.5
-            <span class="reasoning-badge">Reasoning</span>
-          </div>
-          <div class="model-description">Das leistungsfähigste und teuerste Modell der Liste. Für Routinefragen klar überdimensioniert – der Mehrwert zeigt sich erst bei echten Denkaufgaben.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> anspruchsvolle Fachtexte, Klausurentwürfe, fachlich kniffelige Einzelfälle</div>
-        </div>
-        <div class="model-item" data-model="gpt-4o-mini">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">GPT-4o-mini</div>
-          <div class="model-description">Modell der Vorgänger-Generation von 2024: weiterhin schnell und brauchbar, sprachlich und fachlich aber merklich schwächer als die GPT-5-Reihe.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> bereits erprobte Prompts und Materialien, die auf dieses Modell abgestimmt sind</div>
-        </div>
-        <div class="model-item" data-model="o3-mini">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">
-            o3-mini
-            <span class="reasoning-badge">Reasoning</span>
-          </div>
-          <div class="model-description">MINT-Spezialist: rechnet Aufgaben nachvollziehbar Schritt für Schritt durch und bemerkt eigene Fehler unterwegs. Bei kreativen Texten schwächer als die Allrounder.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> Mathe- und NaWi-Aufgaben, Rechenwege nachvollziehen und prüfen lassen</div>
-        </div>
-        <div class="model-item" data-model="llama-8b">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">Llama-3.1-8B</div>
-          <div class="model-description">Kleines offenes Modell mit 8 Mrd. Parametern – sparsam und flott, liefert aber sichtbar einfachere und fehleranfälligere Antworten.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> einfache Aufgaben – und im direkten Vergleich mit Llama-3.3-70B erfahrbar zu machen, was Modellgröße bewirkt</div>
-        </div>
-        <div class="model-item" data-model="mistral-nemo">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">Mistral Nemo Instruct</div>
-          <div class="model-description">Europäisches Modell aus Frankreich unter der uneingeschränkt freien Apache-2.0-Lizenz. Zerlegt deutsche und romanische Texte besonders effizient, dadurch passen längere Textmengen in eine Anfrage.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> Fremdsprachen und Sprachförderung, längere deutsche Texte, Unterricht über digitale Souveränität</div>
-        </div>
-        <div class="model-item" data-model="llama-70b">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">Llama-3.3-70B</div>
-          <div class="model-description">Das leistungsstärkste offene Modell der Liste (70 Mrd. Parameter), speziell für Dialoge optimiert und nah an kommerziellen Modellen.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> Gespräche und Textarbeit, wenn bewusst ein offenes Modell zum Einsatz kommen soll</div>
-        </div>
-        <div class="model-item" data-model="gemini-3-1-lite">
-          <span class="rec-badge">✓ Empfohlen</span>
-          <div class="model-name">
-            Gemini 3.1 Lite
-            <span class="reasoning-badge">Reasoning</span>
-          </div>
-          <div class="model-description">Sehr schnell und sparsam bei riesigem Kontextfenster: erfasst ganze Lektüren oder umfangreiche Materialsammlungen in einer einzigen Anfrage.</div>
-          <div class="model-use"><span class="use-label">Gut für:</span> lange Texte zusammenfassen und vergleichen, große Materialmengen auswerten</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer-note">
-    Stand der Modellliste: August 2026. Quelle: AIS.chat (<a href="https://app.ais-chat.schule" target="_blank" rel="noopener">app.ais-chat.schule</a>).<br>
-    Diese Modellübersicht entstand auf Basis der Variante von Martin Kurz (<a href="https://github.com/mgkurz/ki-modell-auswahl" target="_blank" rel="noopener">github.com/mgkurz/ki-modell-auswahl</a>) und wurde vom Referat 10 des Senators für Kinder und Bildung in Bremen überarbeitet. Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
-  </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>
+      Auf Basis der Variante von Martin Kurz
+      (<a href="https://github.com/mgkurz/ki-modell-auswahl" target="_blank" rel="noopener">mgkurz/ki-modell-auswahl</a>),
+      überarbeitet von Referat 10, Der Senator für Kinder und Bildung, Bremen.
+    </span>
+    <span>
+      Quelle: <a href="https://app.ais-chat.schule" target="_blank" rel="noopener">app.ais-chat.schule</a>
+      · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+    </span>
+  </footer>
 </div>
 </body>
 </html>
