@@ -25,6 +25,10 @@ body {
   box-shadow: 0 20px 60px rgba(0,0,0,0.3);
   overflow: hidden;
 }
+/* Versteckte Steuer-Radios — Basis der CSS-only-Interaktivität */
+.scn-radio {
+  display: none;
+}
 header {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
@@ -101,6 +105,7 @@ h2 {
   font-weight: bold;
 }
 .scenario-card {
+  display: block;
   background: white;
   border-radius: 12px;
   padding: 20px;
@@ -114,7 +119,12 @@ h2 {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
-.scenario-card.selected {
+/* Ausgewähltes Szenario hervorheben (CSS-only via :has) */
+.container:has(#scn-dialog:checked)   .scenario-card[for="scn-dialog"],
+.container:has(#scn-kurz:checked)     .scenario-card[for="scn-kurz"],
+.container:has(#scn-sparsam:checked)  .scenario-card[for="scn-sparsam"],
+.container:has(#scn-logik:checked)    .scenario-card[for="scn-logik"],
+.container:has(#scn-allround:checked) .scenario-card[for="scn-allround"] {
   border-color: #667eea;
   background: linear-gradient(to right, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
 }
@@ -141,15 +151,64 @@ h2 {
   position: relative;
   overflow: hidden;
 }
-.model-item.recommended {
+/* Empfohlene Modelle je Szenario hervorheben (CSS-only via :has) */
+.container:has(#scn-dialog:checked)   [data-model="claude-sonnet-4-6"],
+.container:has(#scn-allround:checked) [data-model="claude-sonnet-4-6"],
+.container:has(#scn-dialog:checked)   [data-model="gpt-5-5"],
+.container:has(#scn-dialog:checked)   [data-model="gpt-5"],
+.container:has(#scn-dialog:checked)   [data-model="llama-70b"],
+.container:has(#scn-kurz:checked)     [data-model="gpt-5-mini"],
+.container:has(#scn-kurz:checked)     [data-model="gpt-4o-mini"],
+.container:has(#scn-kurz:checked)     [data-model="llama-8b"],
+.container:has(#scn-kurz:checked)     [data-model="mistral-nemo"],
+.container:has(#scn-kurz:checked)     [data-model="gpt-5-nano"],
+.container:has(#scn-kurz:checked)     [data-model="gemini-3-1-lite"],
+.container:has(#scn-sparsam:checked)  [data-model="gpt-5-nano"],
+.container:has(#scn-sparsam:checked)  [data-model="mistral-nemo"],
+.container:has(#scn-sparsam:checked)  [data-model="gpt-5-mini"],
+.container:has(#scn-sparsam:checked)  [data-model="llama-8b"],
+.container:has(#scn-sparsam:checked)  [data-model="gemini-3-1-lite"],
+.container:has(#scn-logik:checked)    [data-model="gpt-5-5"],
+.container:has(#scn-logik:checked)    [data-model="gpt-5"],
+.container:has(#scn-logik:checked)    [data-model="o3-mini"],
+.container:has(#scn-allround:checked) [data-model="gpt-5-mini"],
+.container:has(#scn-allround:checked) [data-model="llama-70b"],
+.container:has(#scn-allround:checked) [data-model="mistral-nemo"],
+.container:has(#scn-allround:checked) [data-model="gemini-3-1-lite"] {
   opacity: 1;
   transform: scale(1);
   border-color: #4CAF50;
   background: linear-gradient(to right, rgba(76, 175, 80, 0.05), rgba(76, 175, 80, 0.1));
   box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
 }
-.model-item.recommended::before {
-  content: '✓ Empfohlen';
+/* "Empfohlen"-Badge für dieselben Kombinationen */
+.container:has(#scn-dialog:checked)   [data-model="claude-sonnet-4-6"] .rec-badge,
+.container:has(#scn-allround:checked) [data-model="claude-sonnet-4-6"] .rec-badge,
+.container:has(#scn-dialog:checked)   [data-model="gpt-5-5"] .rec-badge,
+.container:has(#scn-dialog:checked)   [data-model="gpt-5"] .rec-badge,
+.container:has(#scn-dialog:checked)   [data-model="llama-70b"] .rec-badge,
+.container:has(#scn-kurz:checked)     [data-model="gpt-5-mini"] .rec-badge,
+.container:has(#scn-kurz:checked)     [data-model="gpt-4o-mini"] .rec-badge,
+.container:has(#scn-kurz:checked)     [data-model="llama-8b"] .rec-badge,
+.container:has(#scn-kurz:checked)     [data-model="mistral-nemo"] .rec-badge,
+.container:has(#scn-kurz:checked)     [data-model="gpt-5-nano"] .rec-badge,
+.container:has(#scn-kurz:checked)     [data-model="gemini-3-1-lite"] .rec-badge,
+.container:has(#scn-sparsam:checked)  [data-model="gpt-5-nano"] .rec-badge,
+.container:has(#scn-sparsam:checked)  [data-model="mistral-nemo"] .rec-badge,
+.container:has(#scn-sparsam:checked)  [data-model="gpt-5-mini"] .rec-badge,
+.container:has(#scn-sparsam:checked)  [data-model="llama-8b"] .rec-badge,
+.container:has(#scn-sparsam:checked)  [data-model="gemini-3-1-lite"] .rec-badge,
+.container:has(#scn-logik:checked)    [data-model="gpt-5-5"] .rec-badge,
+.container:has(#scn-logik:checked)    [data-model="gpt-5"] .rec-badge,
+.container:has(#scn-logik:checked)    [data-model="o3-mini"] .rec-badge,
+.container:has(#scn-allround:checked) [data-model="gpt-5-mini"] .rec-badge,
+.container:has(#scn-allround:checked) [data-model="llama-70b"] .rec-badge,
+.container:has(#scn-allround:checked) [data-model="mistral-nemo"] .rec-badge,
+.container:has(#scn-allround:checked) [data-model="gemini-3-1-lite"] .rec-badge {
+  display: block;
+}
+.rec-badge {
+  display: none;
   position: absolute;
   top: 10px;
   right: 15px;
@@ -186,6 +245,7 @@ h2 {
   line-height: 1.4;
 }
 .reset-button {
+  display: inline-block;
   background: white;
   color: #667eea;
   border: none;
@@ -219,6 +279,13 @@ h2 {
   font-size: 0.9rem;
   opacity: 0.9;
 }
+/* Anzahl empfohlener Modelle je Szenario (CSS-only via :has) */
+#recommendedCount::after { content: '0'; }
+.container:has(#scn-dialog:checked)   #recommendedCount::after { content: '4'; }
+.container:has(#scn-kurz:checked)     #recommendedCount::after { content: '6'; }
+.container:has(#scn-sparsam:checked)  #recommendedCount::after { content: '5'; }
+.container:has(#scn-logik:checked)    #recommendedCount::after { content: '3'; }
+.container:has(#scn-allround:checked) #recommendedCount::after { content: '5'; }
 .footer-note {
   text-align: center;
   padding: 20px 30px 25px;
@@ -233,23 +300,18 @@ h2 {
 .footer-note a:hover {
   text-decoration: underline;
 }
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.model-item {
-  animation: fadeIn 0.5s ease;
-}
 </style>
 </head>
 <body>
 <div class="container">
+  <!-- Steuer-Radios: eines pro Szenario, plus "keins" für Reset -->
+  <input type="radio" name="scenario" id="scn-none" class="scn-radio" checked>
+  <input type="radio" name="scenario" id="scn-dialog" class="scn-radio">
+  <input type="radio" name="scenario" id="scn-kurz" class="scn-radio">
+  <input type="radio" name="scenario" id="scn-sparsam" class="scn-radio">
+  <input type="radio" name="scenario" id="scn-logik" class="scn-radio">
+  <input type="radio" name="scenario" id="scn-allround" class="scn-radio">
+
   <header>
     <h1>🤖 Welches KI-Modell für welchen Einsatz?</h1>
     <p class="subtitle">Finden Sie das passende Sprachmodell für Ihr Unterrichtssetting in AIS.chat.</p>
@@ -260,14 +322,14 @@ h2 {
       Wählen Sie links ein Unterrichtsszenario aus, und die passenden KI-Modelle werden rechts hervorgehoben.
       Jedes Modell hat seine Stärken. Nutzen Sie diese Übersicht, um das geeignete Modell für Ihre Anforderungen zu finden.
     </p>
-    <button class="reset-button" onclick="resetSelection()">Auswahl zurücksetzen</button>
+    <label class="reset-button" for="scn-none">Auswahl zurücksetzen</label>
     <div class="stats">
       <div class="stat-item">
-        <span class="stat-number" id="totalModels">10</span>
+        <span class="stat-number" id="totalModels">11</span>
         <span class="stat-label">Modelle verfügbar</span>
       </div>
       <div class="stat-item">
-        <span class="stat-number" id="recommendedCount">0</span>
+        <span class="stat-number" id="recommendedCount"></span>
         <span class="stat-label">Empfohlen</span>
       </div>
       <div class="stat-item">
@@ -282,36 +344,36 @@ h2 {
         <span class="icon">📚</span>
         Wählen Sie Ihr Unterrichtsszenario
       </h2>
-      <div class="scenario-card" data-scenario="dialog">
+      <label class="scenario-card" for="scn-dialog">
         <div class="scenario-title">🗣️ Dialog &amp; Kreatives Schreiben</div>
         <div class="scenario-description">
           Komplexe Unterrichtsszenarien, Dialogpartner, kreative Texte. Hier sind Ausdruck, Struktur und Stil wichtig.
         </div>
-      </div>
-      <div class="scenario-card" data-scenario="kurz">
+      </label>
+      <label class="scenario-card" for="scn-kurz">
         <div class="scenario-title">⚡ Kurz &amp; Direkt</div>
         <div class="scenario-description">
           Schnelle Antworten auf Schülerfragen, Definitionen, Vokabelhilfen. Kleine, schnell reagierende Modelle genügen.
         </div>
-      </div>
-      <div class="scenario-card" data-scenario="sparsam">
+      </label>
+      <label class="scenario-card" for="scn-sparsam">
         <div class="scenario-title">💾 Sparsam &amp; Schnell</div>
         <div class="scenario-description">
           Bei begrenzten Ressourcen oder für kurze Feedbacks. Ressourcenschonende, effiziente Modelle sind ideal. Das Blatt-Symbol (🌱) im AIS.chat-UI kennzeichnet besonders sparsame Modelle.
         </div>
-      </div>
-      <div class="scenario-card" data-scenario="logik">
+      </label>
+      <label class="scenario-card" for="scn-logik">
         <div class="scenario-title">🧮 Mathematik &amp; Logik</div>
         <div class="scenario-description">
           Transparentes, schrittweises Denken für Mathematik und Naturwissenschaften. Zeigt Denkwege nachvollziehbar.
         </div>
-      </div>
-      <div class="scenario-card" data-scenario="allround">
+      </label>
+      <label class="scenario-card" for="scn-allround">
         <div class="scenario-title">🎯 Allround-Einsatz</div>
         <div class="scenario-description">
           Vielseitige Aufgaben ohne spezielle Anforderungen. Ausgewogene Modelle für den täglichen Einsatz.
         </div>
-      </div>
+      </label>
     </div>
     <div class="models-section">
       <h2>
@@ -319,136 +381,74 @@ h2 {
         Verfügbare Modelle in AIS.chat
       </h2>
       <div id="models-container">
-        <div class="model-item" data-model="gpt-5-5">
+        <div class="model-item" data-model="claude-sonnet-4-6">
+          <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">
-            GPT-5.5
+            Claude Sonnet 4.6
             <span class="model-badge">NEU</span>
           </div>
-          <div class="model-description">Teures, leistungsfähiges Modell für komplexe Aufgaben</div>
-        </div>
-        <div class="model-item" data-model="gpt-5">
-          <div class="model-name">GPT-5</div>
-          <div class="model-description">Für komplexe Aufgaben, reasoning</div>
+          <div class="model-description">Vielseitiges Spitzenmodell von Anthropic; besonders stark bei Dialog und Textarbeit</div>
         </div>
         <div class="model-item" data-model="gpt-5-mini">
+          <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">GPT-5 mini</div>
           <div class="model-description">Schnell und kosten-effizient; Allrounder</div>
         </div>
+        <div class="model-item" data-model="gpt-5">
+          <span class="rec-badge">✓ Empfohlen</span>
+          <div class="model-name">GPT-5</div>
+          <div class="model-description">Für komplexe Aufgaben, reasoning</div>
+        </div>
         <div class="model-item" data-model="gpt-5-nano">
+          <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">
             GPT-5 nano
             <span class="model-leaf" title="Energieeffizientes Modell">🌱</span>
           </div>
           <div class="model-description">Sehr schnell und günstig</div>
         </div>
+        <div class="model-item" data-model="gpt-5-5">
+          <span class="rec-badge">✓ Empfohlen</span>
+          <div class="model-name">GPT-5.5</div>
+          <div class="model-description">Teures, leistungsfähiges Modell für komplexe Aufgaben</div>
+        </div>
         <div class="model-item" data-model="gpt-4o-mini">
+          <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">GPT-4o-mini</div>
           <div class="model-description">Eine verkleinerte Version von GPT-4o.</div>
         </div>
         <div class="model-item" data-model="o3-mini">
+          <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">o3-mini</div>
           <div class="model-description">Ideal für komplexe Aufgaben in Mathe/ Naturwissenschaften</div>
         </div>
+        <div class="model-item" data-model="llama-8b">
+          <span class="rec-badge">✓ Empfohlen</span>
+          <div class="model-name">Llama-3.1-8B</div>
+          <div class="model-description">Effizient für leichtere Aufgaben.</div>
+        </div>
         <div class="model-item" data-model="mistral-nemo">
+          <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">Mistral Nemo Instruct</div>
           <div class="model-description">multilingual, Open Source und effizient</div>
         </div>
         <div class="model-item" data-model="llama-70b">
+          <span class="rec-badge">✓ Empfohlen</span>
           <div class="model-name">Llama-3.3-70B</div>
           <div class="model-description">Ein leistungsstarkes, aktuelles Modell von Meta.</div>
         </div>
-        <div class="model-item" data-model="llama-8b">
-          <div class="model-name">Llama-3.1-8B</div>
-          <div class="model-description">Effizient für leichtere Aufgaben.</div>
-        </div>
         <div class="model-item" data-model="gemini-3-1-lite">
-          <div class="model-name">
-            Gemini 3.1 Lite
-            <span class="model-badge">NEU</span>
-          </div>
-          <div class="model-description">Schnelles, ressourcenschonendes Modell von Google für den Allround-Einsatz</div>
+          <span class="rec-badge">✓ Empfohlen</span>
+          <div class="model-name">Gemini 3.1 Lite</div>
+          <div class="model-description">Performantes Modell für alltägliche Aufgaben</div>
         </div>
       </div>
     </div>
   </div>
   <div class="footer-note">
-    Stand der Modellliste: Juni 2026. Quelle: AIS.chat (<a href="https://app.ais-chat.schule" target="_blank" rel="noopener">app.ais-chat.schule</a>).<br>
-    Erstellt von Martin Kurz, Hessische Lehrkräfteakademie. Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+    Stand der Modellliste: August 2026. Quelle: AIS.chat (<a href="https://app.ais-chat.schule" target="_blank" rel="noopener">app.ais-chat.schule</a>).<br>
+    Diese Modellübersicht entstand auf Basis der Variante von Martin Kurz (<a href="https://github.com/mgkurz/ki-modell-auswahl" target="_blank" rel="noopener">github.com/mgkurz/ki-modell-auswahl</a>) und wurde vom Referat 10 des Senators für Kinder und Bildung in Bremen überarbeitet. Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
   </div>
 </div>
-<script>
-const recommendations = {
-  dialog:   ['gpt-5-5', 'gpt-5', 'llama-70b'],
-  kurz:     ['gpt-5-mini', 'gpt-4o-mini', 'llama-8b', 'mistral-nemo', 'gpt-5-nano', 'gemini-3-1-lite'],
-  sparsam:  ['gpt-5-nano', 'mistral-nemo', 'gpt-5-mini', 'llama-8b', 'gemini-3-1-lite'],
-  logik:    ['gpt-5-5', 'gpt-5', 'o3-mini'],
-  allround: ['gpt-5-mini', 'llama-70b', 'mistral-nemo', 'gemini-3-1-lite']
-};
-
-document.addEventListener('DOMContentLoaded', function() {
-  attachEventListeners();
-  updateStats();
-});
-
-function attachEventListeners() {
-  const scenarioCards = document.querySelectorAll('.scenario-card');
-  scenarioCards.forEach(card => {
-    card.addEventListener('click', function() {
-      selectScenario(this);
-    });
-  });
-}
-
-function selectScenario(card) {
-  document.querySelectorAll('.scenario-card').forEach(c => {
-    c.classList.remove('selected');
-  });
-  card.classList.add('selected');
-  const scenario = card.dataset.scenario;
-  highlightRecommendedModels(scenario);
-  updateStats();
-  animateModels();
-}
-
-function highlightRecommendedModels(scenario) {
-  const recommendedModels = recommendations[scenario] || [];
-  document.querySelectorAll('.model-item').forEach(model => {
-    model.classList.remove('recommended');
-  });
-  recommendedModels.forEach(modelId => {
-    const modelElement = document.querySelector(`[data-model="${modelId}"]`);
-    if (modelElement) {
-      modelElement.classList.add('recommended');
-    }
-  });
-}
-
-function resetSelection() {
-  document.querySelectorAll('.scenario-card').forEach(card => {
-    card.classList.remove('selected');
-  });
-  document.querySelectorAll('.model-item').forEach(model => {
-    model.classList.remove('recommended');
-  });
-  updateStats();
-}
-
-function updateStats() {
-  const totalModels = document.querySelectorAll('.model-item').length;
-  const recommendedModels = document.querySelectorAll('.model-item.recommended').length;
-  document.getElementById('totalModels').textContent = totalModels;
-  document.getElementById('recommendedCount').textContent = recommendedModels;
-}
-
-function animateModels() {
-  const models = document.querySelectorAll('.model-item.recommended');
-  models.forEach((model, index) => {
-    model.style.animation = 'none';
-    setTimeout(() => {
-      model.style.animation = `fadeIn 0.5s ease ${index * 0.1}s`;
-    }, 10);
-  });
-}
-</script>
 </body>
 </html>
