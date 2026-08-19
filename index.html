@@ -128,9 +128,9 @@ h1 {
 /* Anzahl empfohlener Modelle je Szenario */
 #recCount::after { content: '—'; color: var(--ink-3); }
 .app:has(#scn-dialog:checked)   #recCount::after { content: '4'; color: var(--good); }
-.app:has(#scn-kurz:checked)     #recCount::after { content: '6'; color: var(--good); }
+.app:has(#scn-kurz:checked)     #recCount::after { content: '5'; color: var(--good); }
 .app:has(#scn-sparsam:checked)  #recCount::after { content: '5'; color: var(--good); }
-.app:has(#scn-logik:checked)    #recCount::after { content: '6'; color: var(--good); }
+.app:has(#scn-logik:checked)    #recCount::after { content: '5'; color: var(--good); }
 .app:has(#scn-allround:checked) #recCount::after { content: '5'; color: var(--good); }
 
 .reset {
@@ -367,7 +367,7 @@ h1 {
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>11</b><span>Modelle</span></div>
+      <div class="metric"><b>9</b><span>Modelle</span></div>
       <div class="metric hl"><b id="recCount"></b><span>empfohlen</span></div>
       <label class="reset" for="scn-none">Zurücksetzen</label>
     </div>
@@ -432,7 +432,7 @@ h1 {
             <span class="pick">✓ Empfohlen</span>
           </div>
           <div class="model-desc">Gründlicher als GPT-5 mini, dafür langsamer und ressourcenintensiver.</div>
-          <div class="model-use"><b>Gut für:</b> Unterrichtsplanung, Materialerstellung</div>
+          <div class="model-use"><b>Gut für:</b> Unterrichtsplanung, Materialerstellung, Rechenwege</div>
         </div>
 
         <div class="model" data-for="kurz sparsam">
@@ -453,25 +453,6 @@ h1 {
           </div>
           <div class="model-desc">Höchste Leistung, höchste Kosten. Für Routinefragen überdimensioniert.</div>
           <div class="model-use"><b>Gut für:</b> schwierige Fachtexte, Klausurentwürfe</div>
-        </div>
-
-        <div class="model" data-for="kurz">
-          <div class="model-head">
-            <span class="model-name">GPT-4o-mini</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Vorgänger-Generation von 2024: solide, aber schwächer als die GPT-5-Reihe.</div>
-          <div class="model-use"><b>Gut für:</b> bereits erprobte Prompts und Materialien</div>
-        </div>
-
-        <div class="model" data-for="logik">
-          <div class="model-head">
-            <span class="model-name">o3-mini</span>
-            <span class="tag tag-reas">Reasoning</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">MINT-Spezialist: rechnet nachvollziehbar Schritt für Schritt und findet eigene Fehler.</div>
-          <div class="model-use"><b>Gut für:</b> Mathe- und NaWi-Aufgaben, Rechenwege prüfen</div>
         </div>
 
         <div class="model" data-for="kurz sparsam">
