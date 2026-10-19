@@ -127,10 +127,10 @@ h1 {
 
 /* Anzahl empfohlener Modelle je Szenario */
 #recCount::after { content: '—'; color: var(--ink-3); }
-.app:has(#scn-dialog:checked)   #recCount::after { content: '4'; color: var(--good); }
+.app:has(#scn-dialog:checked)   #recCount::after { content: '3'; color: var(--good); }
 .app:has(#scn-kurz:checked)     #recCount::after { content: '5'; color: var(--good); }
 .app:has(#scn-sparsam:checked)  #recCount::after { content: '5'; color: var(--good); }
-.app:has(#scn-logik:checked)    #recCount::after { content: '5'; color: var(--good); }
+.app:has(#scn-logik:checked)    #recCount::after { content: '3'; color: var(--good); }
 .app:has(#scn-allround:checked) #recCount::after { content: '5'; color: var(--good); }
 
 .reset {
@@ -222,7 +222,7 @@ h1 {
 .app:has(#scn-logik:checked)    .scn[for="scn-logik"]    .scn-desc,
 .app:has(#scn-allround:checked) .scn[for="scn-allround"] .scn-desc { color: var(--ink-2); }
 
-/* ---------- Modell-Raster: 11 Modelle + 1 Hinweiskarte = 2 × 6 ---------- */
+/* ---------- Modell-Raster: 8 Modelle + Hinweiskarte über volle Breite = 2 × 5 ---------- */
 .model-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -301,8 +301,9 @@ h1 {
 /* Ausgangszustand: noch nichts gewählt → alle Modelle normal lesbar */
 .app:has(#scn-none:checked) .model { opacity: 1; }
 
-/* Hinweiskarte füllt die zwölfte Rasterzelle */
+/* Hinweiskarte füllt die letzte Rasterzeile */
 .note {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -367,7 +368,7 @@ h1 {
       </div>
     </div>
     <div class="metrics">
-      <div class="metric"><b>9</b><span>Modelle</span></div>
+      <div class="metric"><b>8</b><span>Modelle</span></div>
       <div class="metric hl"><b id="recCount"></b><span>empfohlen</span></div>
       <label class="reset" for="scn-none">Zurücksetzen</label>
     </div>
@@ -401,38 +402,17 @@ h1 {
     </section>
 
     <section class="panel">
-      <h2 class="panel-title">Modelle in AIS.chat <em>Stand August 2026</em></h2>
+      <h2 class="panel-title">Modelle in AIS.chat <em>Stand Oktober 2026</em></h2>
       <div class="model-grid">
 
         <div class="model" data-for="dialog logik allround">
           <div class="model-head">
             <span class="model-name">Claude Sonnet 4.6</span>
-            <span class="tag tag-new">NEU</span>
             <span class="tag tag-reas">Reasoning</span>
             <span class="pick">✓ Empfohlen</span>
           </div>
           <div class="model-desc">Sprachlich am stärksten; hält vorgegebene Rollen und Regeln zuverlässig durch.</div>
           <div class="model-use"><b>Gut für:</b> Aufsatz-Feedback, Rollenspiele, Textinterpretation</div>
-        </div>
-
-        <div class="model" data-for="kurz sparsam logik allround">
-          <div class="model-head">
-            <span class="model-name">GPT-5 mini</span>
-            <span class="tag tag-reas">Reasoning</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Denkt mehrschrittig, bleibt aber schnell und sparsam genug für eine ganze Klasse.</div>
-          <div class="model-use"><b>Gut für:</b> die Standardwahl im Unterricht</div>
-        </div>
-
-        <div class="model" data-for="dialog logik">
-          <div class="model-head">
-            <span class="model-name">GPT-5</span>
-            <span class="tag tag-reas">Reasoning</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Gründlicher als GPT-5 mini, dafür langsamer und ressourcenintensiver.</div>
-          <div class="model-use"><b>Gut für:</b> Unterrichtsplanung, Materialerstellung, Rechenwege</div>
         </div>
 
         <div class="model" data-for="kurz sparsam">
@@ -453,6 +433,16 @@ h1 {
           </div>
           <div class="model-desc">Höchste Leistung, höchste Kosten. Für Routinefragen überdimensioniert.</div>
           <div class="model-use"><b>Gut für:</b> schwierige Fachtexte, Klausurentwürfe</div>
+        </div>
+
+        <div class="model" data-for="kurz sparsam allround">
+          <div class="model-head">
+            <span class="model-name">GPT-5.6-luna</span>
+            <span class="tag tag-new">NEU</span>
+            <span class="pick">✓ Empfohlen</span>
+          </div>
+          <div class="model-desc">Kosteneffizienter Allrounder: solide Qualität bei geringem Ressourcenbedarf.</div>
+          <div class="model-use"><b>Gut für:</b> die Standardwahl im Unterricht</div>
         </div>
 
         <div class="model" data-for="kurz sparsam">

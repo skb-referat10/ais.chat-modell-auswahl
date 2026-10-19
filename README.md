@@ -9,7 +9,7 @@ Die Übung läuft als statische Single-Page-Anwendung direkt im Browser, ohne Ba
 ## Inhalt
 
 - Fünf Unterrichtsszenarien: Dialog und kreatives Schreiben, kurze direkte Antworten, sparsame und schnelle Antworten, Mathematik und Logik, Allround-Einsatz.
-- Zehn in AIS.chat verfügbare Modelle (Stand Juni 2026): GPT-5.5, GPT-5 mini, GPT-5, GPT-5 nano, GPT-4o-mini, o3-mini, Llama-3.1-8B, Mistral Nemo Instruct, Llama-3.3-70B, Gemini 3.1 Lite.
+- Acht in AIS.chat verfügbare Modelle (Stand Oktober 2026): Claude Sonnet 4.6, GPT-5 nano, GPT-5.5, GPT-5.6-luna, Llama-3.1-8B, Mistral Nemo Instruct, Llama-3.3-70B, Gemini 3.1 Lite.
 
 ## Einsatzkontext
 
@@ -19,9 +19,9 @@ Die Übung wurde für den Selbstlernkurs „Fit für AIS.chat" der Hessischen Le
 
 Die Modellliste in AIS.chat ändert sich gelegentlich. Bei einer Aktualisierung sind drei Stellen in `index.html` anzupassen:
 
-1. Die `<div class="model-item">`-Blöcke in der rechten Spalte (Name, Beschreibung, optional NEU-Badge oder Blatt-Symbol).
-2. Das `recommendations`-Objekt im `<script>`-Block, falls sich die Empfehlungen ändern.
-3. Der `<meta name="description">`-Tag und der Stand im Footer-Hinweis.
+1. Die `<div class="model">`-Blöcke in der rechten Spalte (Name, Beschreibung, optional NEU-Badge, Reasoning-Tag oder Blatt-Symbol). Das Attribut `data-for` listet die Szenarien, für die das Modell empfohlen wird.
+2. Die Zahlen im CSS-Block `#recCount::after` (Anzahl empfohlener Modelle je Szenario) und die Gesamtzahl im Kopf (`Modelle`).
+3. Der Stand in der Überschrift der Modellspalte („Stand …“).
 
 ## Lizenz
 
