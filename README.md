@@ -9,7 +9,8 @@ Die Übung läuft als statische Single-Page-Anwendung direkt im Browser, ohne Ba
 ## Inhalt
 
 - Fünf Unterrichtsszenarien: Dialog und kreatives Schreiben, kurze direkte Antworten, sparsame und schnelle Antworten, Mathematik und Logik, Allround-Einsatz.
-- Acht in AIS.chat verfügbare Modelle (Stand Oktober 2026): Claude Sonnet 4.6, GPT-5 nano, GPT-5.5, GPT-5.6-luna, Llama-3.1-8B, Mistral Nemo Instruct, Llama-3.3-70B, Gemini 3.1 Lite.
+- Sieben in AIS.chat verfügbare Modelle (Stand November 2026): GPT-5 nano, Gemini 3.1 Lite, GPT-5.6-luna, Llama-3.3-70B, Claude Sonnet 4.6, Claude Sonnet 5.5, GPT-5.5.
+- Anzeige des Token-Verbrauchs je Modell (fünfstufig, von „sehr gering“ bis „sehr hoch“), damit Lehrkräfte ihr begrenztes Kontingent gezielt einsetzen können. Die Modelle sind danach sortiert. Die Einstufung ist eine relative Einschätzung (Modellgröße, Preisklasse, Reasoning), keine offizielle Angabe von AIS.chat.
 
 ## Einsatzkontext
 
@@ -19,7 +20,7 @@ Die Übung wurde für den Selbstlernkurs „Fit für AIS.chat" der Hessischen Le
 
 Die Modellliste in AIS.chat ändert sich gelegentlich. Bei einer Aktualisierung sind drei Stellen in `index.html` anzupassen:
 
-1. Die `<div class="model">`-Blöcke in der rechten Spalte (Name, Beschreibung, optional NEU-Badge, Reasoning-Tag oder Blatt-Symbol). Das Attribut `data-for` listet die Szenarien, für die das Modell empfohlen wird.
+1. Die `<div class="model">`-Blöcke in der rechten Spalte (Name, Beschreibung, optional NEU-Badge, Reasoning-Tag oder Blatt-Symbol). Das Attribut `data-for` listet die Szenarien, für die das Modell empfohlen wird. Im Element `<div class="cost">` steht der Token-Verbrauch: `data-level` von 1 bis 5 steuert die Balken, dazu Stufe und kurze Begründung als Text.
 2. Die Zahlen im CSS-Block `#recCount::after` (Anzahl empfohlener Modelle je Szenario) und die Gesamtzahl im Kopf (`Modelle`).
 3. Der Stand in der Überschrift der Modellspalte („Stand …“).
 
