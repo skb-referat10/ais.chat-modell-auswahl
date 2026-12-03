@@ -9,8 +9,8 @@ Die Übung läuft als statische Single-Page-Anwendung direkt im Browser, ohne Ba
 ## Inhalt
 
 - Fünf Unterrichtsszenarien: Dialog und kreatives Schreiben, kurze direkte Antworten, sparsame und schnelle Antworten, Mathematik und Logik, Allround-Einsatz.
-- Sieben in AIS.chat verfügbare Modelle (Stand November 2026): GPT-5 nano, Gemini 3.1 Lite, GPT-5.6-luna, Llama-3.3-70B, Claude Sonnet 4.6, Claude Sonnet 5.5, GPT-5.5.
-- Anzeige des Token-Verbrauchs je Modell (fünfstufig, von „sehr gering“ bis „sehr hoch“), damit Lehrkräfte ihr begrenztes Kontingent gezielt einsetzen können. Die Modelle sind danach sortiert. Die Einstufung ist eine relative Einschätzung (Modellgröße, Preisklasse, Reasoning), keine offizielle Angabe von AIS.chat.
+- Sieben in AIS.chat verfügbare Modelle (Stand Dezember 2026): GPT-5 nano, GPT-5.6-luna, Gemini 3.1 Lite, Llama-3.3-70B, Claude Sonnet 5.5, Claude Sonnet 4.6, GPT-5.5.
+- Anzeige des Token-Verbrauchs je Modell (fünfstufig, von „sehr gering“ bis „sehr hoch“), damit Lehrkräfte ihr begrenztes Kontingent gezielt einsetzen können. Die Modelle sind danach sortiert; zusätzlich steht der Kostenfaktor laut Modellliste (GPT-5.6-luna = 1×) und, falls vorhanden, die Reasoning-Stufe am Modell. Die Einstufung ist eine relative Einschätzung (Modellgröße, Preisklasse, Reasoning), keine offizielle Angabe von AIS.chat.
 
 ## Einsatzkontext
 
