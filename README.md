@@ -4,13 +4,13 @@ Interaktive Übung zur Auswahl des passenden KI-Sprachmodells für Unterrichtsse
 
 Die Übung läuft als statische Single-Page-Anwendung direkt im Browser, ohne Backend, ohne Tracking. Lehrkräfte wählen ein Unterrichtsszenario aus, woraufhin die in AIS.chat verfügbaren Modelle markiert werden, die für dieses Szenario geeignet sind.
 
-**Live-Version:** <https://skb-referat10.github.io/ais.chat-modell-auswahl/> (nach Einrichtung von GitHub Pages)
+**Live-Version:** <https://skb-referat10.github.io/ais.chat-modell-auswahl/>
 
 ## Inhalt
 
-- Vier Unterrichtsszenarien: Dialog und kreatives Schreiben, schnelle/kurze/sparsame Antworten, Mathematik und Logik, Allround-Einsatz.
+- Vier Unterrichtsszenarien: Dialog und Schreiben, schnell und sparsam, Mathematik und Logik, Allround.
 - Sieben in AIS.chat verfügbare Modelle (Stand Dezember 2026): GPT-5 nano, GPT-5.6-luna, Gemini 3.1 Lite, Llama-3.3-70B, Claude Sonnet 5.5, Claude Sonnet 4.6, GPT-5.5.
-- Anzeige des Token-Verbrauchs je Modell (fünfstufig, von „sehr gering“ bis „sehr hoch“), damit Lehrkräfte ihr begrenztes Kontingent gezielt einsetzen können. Die Modelle sind danach sortiert. Die Einstufung ist eine relative Einschätzung (Modellgröße, Preisklasse, Reasoning), keine offizielle Angabe von AIS.chat.
+- Anzeige des Token-Verbrauchs je Modell (fünfstufig, von „sehr gering“ bis „sehr hoch“), damit Lehrkräfte ihr begrenztes Kontingent gezielt einsetzen können. Die Modelle sind danach sortiert; angezeigt werden der Kostenfaktor (GPT-5.6-luna = 1×) und die Reasoning-Stufe laut Modellliste. Empfehlungen für „Mathematik und Logik“ beschränken sich auf Modelle mit Reasoning-Stufe (GPT-5.6-luna, Claude Sonnet 5.5, GPT-5.5). Die Einstufung ist eine relative Einschätzung (Modellgröße, Preisklasse, Reasoning), keine offizielle Angabe von AIS.chat.
 
 ## Einsatzkontext
 

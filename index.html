@@ -135,7 +135,7 @@ h1 {
 #recCount::after { content: '—'; color: var(--ink-3); }
 .app:has(#scn-dialog:checked)   #recCount::after { content: '4'; color: var(--good); }
 .app:has(#scn-schnell:checked)     #recCount::after { content: '3'; color: var(--good); }
-.app:has(#scn-logik:checked)    #recCount::after { content: '4'; color: var(--good); }
+.app:has(#scn-logik:checked)    #recCount::after { content: '3'; color: var(--good); }
 .app:has(#scn-allround:checked) #recCount::after { content: '5'; color: var(--good); }
 
 .reset {
@@ -311,7 +311,7 @@ h1 {
 
 /* empfohlene Modelle je Szenario — data-for listet die passenden Szenarien */
 .app:has(#scn-dialog:checked)   .model[data-for~="dialog"],
-.app:has(#scn-schnell:checked)     .model[data-for~="kurz"],
+.app:has(#scn-schnell:checked)     .model[data-for~="schnell"],
 .app:has(#scn-logik:checked)    .model[data-for~="logik"],
 .app:has(#scn-allround:checked) .model[data-for~="allround"] {
   opacity: 1;
@@ -319,7 +319,7 @@ h1 {
   border-color: var(--good-line);
 }
 .app:has(#scn-dialog:checked)   .model[data-for~="dialog"]   .pick,
-.app:has(#scn-schnell:checked)     .model[data-for~="kurz"]     .pick,
+.app:has(#scn-schnell:checked)     .model[data-for~="schnell"]     .pick,
 .app:has(#scn-logik:checked)    .model[data-for~="logik"]    .pick,
 .app:has(#scn-allround:checked) .model[data-for~="allround"] .pick { opacity: 1; }
 
@@ -372,25 +372,24 @@ h1 {
   * { transition: none !important; }
 }
 
-/* ---------- UI-Klarheit: klickbar (links) vs. nur Anzeige (rechts) ---------- */
 .step{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;letter-spacing:0}
 @media (prefers-color-scheme: dark){.step{color:#17172b}}
-.panel-title em.ro{font-style:italic}
 .scn{flex-direction:row;align-items:center;gap:.75rem;box-shadow:0 1px 2px rgba(23,23,43,.12),0 3px 8px rgba(23,23,43,.06);border-color:var(--accent-line)}
 .scn::after{content:'›';margin-left:auto;font-size:1.5rem;color:var(--accent);line-height:1}
 .scn:hover{background:var(--accent-soft);border-color:var(--accent)}
-.scn:active{transform:translateX(3px) scale(.99)}
-.scn-text{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.scn-text{display:flex;flex-direction:column;gap:.15rem;min-width:0}
 .scn-radio{flex:0 0 auto;width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid var(--accent);background:var(--surface)}
 .app:has(#scn-dialog:checked) .scn[for="scn-dialog"] .scn-radio,
 .app:has(#scn-schnell:checked) .scn[for="scn-schnell"] .scn-radio,
 .app:has(#scn-logik:checked) .scn[for="scn-logik"] .scn-radio,
 .app:has(#scn-allround:checked) .scn[for="scn-allround"] .scn-radio{background:radial-gradient(var(--accent) 45%,var(--surface) 50%)}
-.ctl:focus-visible + * {outline:none}
 .app:has(.ctl:focus-visible) .scn{outline-offset:2px}
-.model,.note{cursor:default;user-select:text}
-.model{box-shadow:none;background:var(--surface-2);border-style:solid}
-.note{border-style:dashed}
+.model,.note{cursor:default}
+.model{background:var(--surface-2)}
+.model-name{font-size:1.05rem}
+.model-desc{font-size:.85rem;color:var(--ink-2)}
+.cost b{font-size:.9rem}
+.cost{gap:.5rem}
 </style>
 </head>
 <body>
@@ -407,7 +406,7 @@ h1 {
       <span class="logo" aria-hidden="true">🤖</span>
       <div>
         <h1>Welches KI-Modell für welchen Einsatz?</h1>
-        <p class="sub">Klicken Sie links auf ein Unterrichtsszenario — passende Sprachmodelle in AIS.chat werden hervorgehoben.</p>
+        <p class="sub">Szenario links anklicken – passende Modelle leuchten grün.</p>
       </div>
     </div>
     <div class="metrics">
@@ -423,113 +422,65 @@ h1 {
       <div class="scn-list">
         <label class="scn" for="scn-dialog">
           <span class="scn-radio" aria-hidden="true"></span>
-          <span class="scn-text"><span class="scn-name">🗣️ Dialog &amp; Kreatives Schreiben</span>
-          <span class="scn-desc">Ausdruck, Struktur und Stil stehen im Vordergrund.</span></span>
+          <span class="scn-text"><span class="scn-name">🗣️ Dialog &amp; Schreiben</span><span class="scn-desc">Stil und Ausdruck</span></span>
         </label>
         <label class="scn" for="scn-schnell">
           <span class="scn-radio" aria-hidden="true"></span>
-          <span class="scn-text"><span class="scn-name">⚡ Schnell, kurz &amp; sparsam</span>
-          <span class="scn-desc">Knappe Sachantworten, Definitionen, kurze Feedbacks – wenig Kontingent.</span></span>
+          <span class="scn-text"><span class="scn-name">⚡ Schnell &amp; sparsam</span><span class="scn-desc">Kurze Antworten, wenig Kontingent</span></span>
         </label>
         <label class="scn" for="scn-logik">
           <span class="scn-radio" aria-hidden="true"></span>
-          <span class="scn-text"><span class="scn-name">🧮 Mathematik &amp; Logik</span>
-          <span class="scn-desc">Nachvollziehbare Denk- und Rechenwege.</span></span>
+          <span class="scn-text"><span class="scn-name">🧮 Mathe &amp; Logik</span><span class="scn-desc">Nachvollziehbare Rechenwege</span></span>
         </label>
         <label class="scn" for="scn-allround">
           <span class="scn-radio" aria-hidden="true"></span>
-          <span class="scn-text"><span class="scn-name">🎯 Allround-Einsatz</span>
-          <span class="scn-desc">Vielseitige Aufgaben ohne besondere Anforderung.</span></span>
+          <span class="scn-text"><span class="scn-name">🎯 Allround</span><span class="scn-desc">Vielseitig, ohne Spezialwunsch</span></span>
         </label>
       </div>
     </section>
 
     <section class="panel">
-      <h2 class="panel-title"><span class="step">2</span>Empfohlene Modelle <em class="ro">nur Anzeige · Stand Dezember 2026 · sortiert nach Token-Verbrauch</em></h2>
+      <h2 class="panel-title"><span class="step">2</span>Empfohlene Modelle <em class="ro">nur Anzeige · Stand Dezember 2026 · nach Kosten sortiert</em></h2>
       <div class="model-grid">
 
         <div class="model" data-for="schnell">
-          <div class="model-head">
-            <span class="model-name">GPT-5 nano</span>
-            <span class="tag tag-reas">Reasoning: Minimal</span>
-            <span class="leaf" title="Besonders ressourcenschonendes Modell">🌱</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Sehr schnell und günstig — nur minimale Denkschritte vor der Antwort.</div>
-          <div class="model-use"><b>Gut für:</b> Begriffe, Vokabeln, kurze Definitionen</div>
-          <div class="cost" data-level="1" title="Token-Verbrauch: sehr gering"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Token-Verbrauch <b>sehr gering</b> · 0,3× (Referenz: GPT-5.6-luna = 1×)</span></div>
+          <div class="model-head"><span class="model-name">GPT-5 nano</span><span class="tag tag-reas" title="Reasoning-Stufe">Denkstufe: Minimal</span><span class="leaf" title="Besonders ressourcenschonend">🌱</span><span class="pick">✓ Empfohlen</span></div>
+          <div class="model-desc">Kurze Definitionen &amp; Vokabeln</div>
+          <div class="cost" data-level="1" title="Token-Verbrauch: sehr gering"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>0,3×</b><span>sehr gering</span></div>
         </div>
-
-        <div class="model" data-for="schnell allround">
-          <div class="model-head">
-            <span class="model-name">GPT-5.6-luna</span>
-            <span class="tag tag-reas">Reasoning: Niedrig</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Kosteneffizienter Allrounder: solide Qualität bei geringem Ressourcenbedarf. Standardmodell in AIS.chat.</div>
-          <div class="model-use"><b>Gut für:</b> die Standardwahl im Unterricht</div>
-          <div class="cost" data-level="2" title="Token-Verbrauch: gering"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Token-Verbrauch <b>gering</b> · 1× (Referenz) · guter Kompromiss aus Qualität und Verbrauch</span></div>
-        </div>
-
         <div class="model" data-for="schnell logik allround">
-          <div class="model-head">
-            <span class="model-name">Gemini 3.1 Lite</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Performantes Modell für alltägliche Aufgaben, riesiges Kontextfenster bei sehr hohem Tempo.</div>
-          <div class="model-use"><b>Gut für:</b> ganze Lektüren zusammenfassen und vergleichen</div>
-          <div class="cost" data-level="2" title="Token-Verbrauch: gering"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Token-Verbrauch <b>gering</b> · 1,2× · günstig, lange Texte zählen aber voll mit</span></div>
+          <div class="model-head"><span class="model-name">GPT-5.6-luna</span><span class="tag tag-reas" title="Reasoning-Stufe">Denkstufe: Niedrig</span><span class="pick">✓ Empfohlen</span></div>
+          <div class="model-desc">Standardwahl im Unterricht</div>
+          <div class="cost" data-level="2" title="Token-Verbrauch: gering"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>1×</b><span>gering</span></div>
         </div>
-
+        <div class="model" data-for="schnell allround">
+          <div class="model-head"><span class="model-name">Gemini 3.1 Lite</span><span class="pick">✓ Empfohlen</span></div>
+          <div class="model-desc">Lange Texte zusammenfassen</div>
+          <div class="cost" data-level="2" title="Token-Verbrauch: gering"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>1,2×</b><span>gering</span></div>
+        </div>
         <div class="model" data-for="dialog allround">
-          <div class="model-head">
-            <span class="model-name">Llama-3.3-70B</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Leistungsstarkes, aktuelles offenes Modell von Meta (70 Mrd. Parameter), auf Dialog optimiert.</div>
-          <div class="model-use"><b>Gut für:</b> Gespräche, wenn ein offenes Modell gewünscht ist</div>
-          <div class="cost" data-level="3" title="Token-Verbrauch: mittel"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Token-Verbrauch <b>mittel</b> · 2× · großes Modell, aber ohne Denkschritte</span></div>
+          <div class="model-head"><span class="model-name">Llama-3.3-70B</span><span class="pick">✓ Empfohlen</span></div>
+          <div class="model-desc">Dialog mit offenem Modell</div>
+          <div class="cost" data-level="3" title="Token-Verbrauch: mittel"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>2×</b><span>mittel</span></div>
         </div>
-
         <div class="model" data-for="dialog logik allround">
-          <div class="model-head">
-            <span class="model-name">Claude Sonnet 5.5</span>
-            <span class="tag tag-new">NEU</span>
-            <span class="tag tag-reas">Reasoning: Mittel</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Starkes LLM mit gutem Sprachverständnis; Nachfolger von Sonnet 4.6.</div>
-          <div class="model-use"><b>Gut für:</b> anspruchsvolle Texte, Feedback, Rollenspiele</div>
-          <div class="cost" data-level="3" title="Token-Verbrauch: mittel bis hoch"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Token-Verbrauch <b>mittel bis hoch</b> · 8,5× · deutlich günstiger als Sonnet 4.6</span></div>
+          <div class="model-head"><span class="model-name">Claude Sonnet 5.5</span><span class="tag tag-new">NEU</span><span class="tag tag-reas" title="Reasoning-Stufe">Denkstufe: Mittel</span><span class="pick">✓ Empfohlen</span></div>
+          <div class="model-desc">Anspruchsvolle Texte &amp; Feedback</div>
+          <div class="cost" data-level="3" title="Token-Verbrauch: mittel bis hoch"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>8,5×</b><span>mittel bis hoch</span></div>
         </div>
-
-        <div class="model" data-for="dialog logik allround">
-          <div class="model-head">
-            <span class="model-name">Claude Sonnet 4.6</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Schnelles, präzises LLM mit gutem Sprachverständnis; hält Rollen und Regeln zuverlässig durch.</div>
-          <div class="model-use"><b>Gut für:</b> Aufsatz-Feedback, Rollenspiele, Textinterpretation</div>
-          <div class="cost" data-level="4" title="Token-Verbrauch: hoch"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Token-Verbrauch <b>hoch</b> · 13,4× · Premium-Modell, gezielt einsetzen</span></div>
+        <div class="model" data-for="dialog allround">
+          <div class="model-head"><span class="model-name">Claude Sonnet 4.6</span><span class="pick">✓ Empfohlen</span></div>
+          <div class="model-desc">Aufsatz-Feedback &amp; Rollenspiele</div>
+          <div class="cost" data-level="4" title="Token-Verbrauch: hoch"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>13,4×</b><span>hoch</span></div>
         </div>
-
         <div class="model" data-for="dialog logik">
-          <div class="model-head">
-            <span class="model-name">GPT-5.5</span>
-            <span class="tag tag-reas">Reasoning: Mittel</span>
-            <span class="pick">✓ Empfohlen</span>
-          </div>
-          <div class="model-desc">Teures, leistungsfähiges Modell für komplexe Aufgaben. Für Routinefragen überdimensioniert.</div>
-          <div class="model-use"><b>Gut für:</b> schwierige Fachtexte, Klausurentwürfe</div>
-          <div class="cost" data-level="5" title="Token-Verbrauch: sehr hoch"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Token-Verbrauch <b>sehr hoch</b> · 25,9× · teuerstes Modell, längere Denkschritte</span></div>
+          <div class="model-head"><span class="model-name">GPT-5.5</span><span class="tag tag-reas" title="Reasoning-Stufe">Denkstufe: Mittel</span><span class="pick">✓ Empfohlen</span></div>
+          <div class="model-desc">Schwierige Fachtexte &amp; Klausuren</div>
+          <div class="cost" data-level="5" title="Token-Verbrauch: sehr hoch"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>25,9×</b><span>sehr hoch</span></div>
         </div>
-
         <aside class="note">
-          <div><b>Token-Verbrauch</b> zeigt, wie schnell ein Modell Ihr begrenztes Kontingent aufbraucht. Er steigt mit dem Preis des Modells, mit der Länge von Frage und Antwort — und bei <b>Reasoning</b>-Modellen durch unsichtbare Denkschritte vor der Antwort.</div>
-          <div><b>Kosten:</b> relativer Faktor laut AIS.chat-Modellliste, bezogen auf GPT-5.6-luna (1×). Alle Modelle werden in der EU gehostet, DSGVO-konform eingesetzt und nicht zum Training verwendet.</div>
-          <div><b>Tipp:</b> Routine mit 🌱 sparsamen Modellen, Premium-Modelle gezielt. Die Einstufung ist eine relative Einschätzung, keine offizielle Angabe von AIS.chat.</div>
+          <div><b>Kosten:</b> Faktor relativ zu GPT-5.6-luna (1×); Premium-Modelle gezielt einsetzen. Alle Modelle: EU-Hosting, DSGVO-konform, kein Training mit Daten. Relative Einschätzung, keine offizielle Angabe von AIS.chat.</div>
         </aside>
-
       </div>
     </section>
   </main>
