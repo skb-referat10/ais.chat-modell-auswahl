@@ -134,8 +134,7 @@ h1 {
 /* Anzahl empfohlener Modelle je Szenario */
 #recCount::after { content: '—'; color: var(--ink-3); }
 .app:has(#scn-dialog:checked)   #recCount::after { content: '4'; color: var(--good); }
-.app:has(#scn-kurz:checked)     #recCount::after { content: '3'; color: var(--good); }
-.app:has(#scn-sparsam:checked)  #recCount::after { content: '3'; color: var(--good); }
+.app:has(#scn-schnell:checked)     #recCount::after { content: '3'; color: var(--good); }
 .app:has(#scn-logik:checked)    #recCount::after { content: '4'; color: var(--good); }
 .app:has(#scn-allround:checked) #recCount::after { content: '5'; color: var(--good); }
 
@@ -214,8 +213,7 @@ h1 {
 
 /* ausgewähltes Szenario */
 .app:has(#scn-dialog:checked)   .scn[for="scn-dialog"],
-.app:has(#scn-kurz:checked)     .scn[for="scn-kurz"],
-.app:has(#scn-sparsam:checked)  .scn[for="scn-sparsam"],
+.app:has(#scn-schnell:checked)     .scn[for="scn-schnell"],
 .app:has(#scn-logik:checked)    .scn[for="scn-logik"],
 .app:has(#scn-allround:checked) .scn[for="scn-allround"] {
   background: var(--accent-soft);
@@ -223,8 +221,7 @@ h1 {
   box-shadow: inset 3px 0 0 var(--accent);
 }
 .app:has(#scn-dialog:checked)   .scn[for="scn-dialog"]   .scn-desc,
-.app:has(#scn-kurz:checked)     .scn[for="scn-kurz"]     .scn-desc,
-.app:has(#scn-sparsam:checked)  .scn[for="scn-sparsam"]  .scn-desc,
+.app:has(#scn-schnell:checked)     .scn[for="scn-schnell"]     .scn-desc,
 .app:has(#scn-logik:checked)    .scn[for="scn-logik"]    .scn-desc,
 .app:has(#scn-allround:checked) .scn[for="scn-allround"] .scn-desc { color: var(--ink-2); }
 
@@ -314,8 +311,7 @@ h1 {
 
 /* empfohlene Modelle je Szenario — data-for listet die passenden Szenarien */
 .app:has(#scn-dialog:checked)   .model[data-for~="dialog"],
-.app:has(#scn-kurz:checked)     .model[data-for~="kurz"],
-.app:has(#scn-sparsam:checked)  .model[data-for~="sparsam"],
+.app:has(#scn-schnell:checked)     .model[data-for~="kurz"],
 .app:has(#scn-logik:checked)    .model[data-for~="logik"],
 .app:has(#scn-allround:checked) .model[data-for~="allround"] {
   opacity: 1;
@@ -323,8 +319,7 @@ h1 {
   border-color: var(--good-line);
 }
 .app:has(#scn-dialog:checked)   .model[data-for~="dialog"]   .pick,
-.app:has(#scn-kurz:checked)     .model[data-for~="kurz"]     .pick,
-.app:has(#scn-sparsam:checked)  .model[data-for~="sparsam"]  .pick,
+.app:has(#scn-schnell:checked)     .model[data-for~="kurz"]     .pick,
 .app:has(#scn-logik:checked)    .model[data-for~="logik"]    .pick,
 .app:has(#scn-allround:checked) .model[data-for~="allround"] .pick { opacity: 1; }
 
@@ -376,6 +371,26 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ---------- UI-Klarheit: klickbar (links) vs. nur Anzeige (rechts) ---------- */
+.step{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;letter-spacing:0}
+@media (prefers-color-scheme: dark){.step{color:#17172b}}
+.panel-title em.ro{font-style:italic}
+.scn{flex-direction:row;align-items:center;gap:.75rem;box-shadow:0 1px 2px rgba(23,23,43,.12),0 3px 8px rgba(23,23,43,.06);border-color:var(--accent-line)}
+.scn::after{content:'›';margin-left:auto;font-size:1.5rem;color:var(--accent);line-height:1}
+.scn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.scn:active{transform:translateX(3px) scale(.99)}
+.scn-text{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.scn-radio{flex:0 0 auto;width:1.15rem;height:1.15rem;border-radius:50%;border:2px solid var(--accent);background:var(--surface)}
+.app:has(#scn-dialog:checked) .scn[for="scn-dialog"] .scn-radio,
+.app:has(#scn-schnell:checked) .scn[for="scn-schnell"] .scn-radio,
+.app:has(#scn-logik:checked) .scn[for="scn-logik"] .scn-radio,
+.app:has(#scn-allround:checked) .scn[for="scn-allround"] .scn-radio{background:radial-gradient(var(--accent) 45%,var(--surface) 50%)}
+.ctl:focus-visible + * {outline:none}
+.app:has(.ctl:focus-visible) .scn{outline-offset:2px}
+.model,.note{cursor:default;user-select:text}
+.model{box-shadow:none;background:var(--surface-2);border-style:solid}
+.note{border-style:dashed}
 </style>
 </head>
 <body>
@@ -383,8 +398,7 @@ h1 {
   <!-- Steuer-Radios: eines pro Szenario, plus "keins" für Zurücksetzen -->
   <input type="radio" name="scenario" id="scn-none"     class="ctl" checked>
   <input type="radio" name="scenario" id="scn-dialog"   class="ctl">
-  <input type="radio" name="scenario" id="scn-kurz"     class="ctl">
-  <input type="radio" name="scenario" id="scn-sparsam"  class="ctl">
+  <input type="radio" name="scenario" id="scn-schnell"     class="ctl">
   <input type="radio" name="scenario" id="scn-logik"    class="ctl">
   <input type="radio" name="scenario" id="scn-allround" class="ctl">
 
@@ -393,7 +407,7 @@ h1 {
       <span class="logo" aria-hidden="true">🤖</span>
       <div>
         <h1>Welches KI-Modell für welchen Einsatz?</h1>
-        <p class="sub">Wählen Sie ein Unterrichtsszenario — passende Sprachmodelle in AIS.chat werden hervorgehoben.</p>
+        <p class="sub">Klicken Sie links auf ein Unterrichtsszenario — passende Sprachmodelle in AIS.chat werden hervorgehoben.</p>
       </div>
     </div>
     <div class="metrics">
@@ -405,36 +419,36 @@ h1 {
 
   <main class="main">
     <section class="panel">
-      <h2 class="panel-title">Szenario</h2>
+      <h2 class="panel-title"><span class="step">1</span>Szenario wählen <em>anklicken</em></h2>
       <div class="scn-list">
         <label class="scn" for="scn-dialog">
-          <span class="scn-name">🗣️ Dialog &amp; Kreatives Schreiben</span>
-          <span class="scn-desc">Ausdruck, Struktur und Stil stehen im Vordergrund.</span>
+          <span class="scn-radio" aria-hidden="true"></span>
+          <span class="scn-text"><span class="scn-name">🗣️ Dialog &amp; Kreatives Schreiben</span>
+          <span class="scn-desc">Ausdruck, Struktur und Stil stehen im Vordergrund.</span></span>
         </label>
-        <label class="scn" for="scn-kurz">
-          <span class="scn-name">⚡ Kurz &amp; Direkt</span>
-          <span class="scn-desc">Schnelle Antworten auf Sachfragen und Definitionen.</span>
-        </label>
-        <label class="scn" for="scn-sparsam">
-          <span class="scn-name">🌱 Sparsam &amp; Schnell</span>
-          <span class="scn-desc">Ressourcen schonen, etwa für kurze Feedbacks.</span>
+        <label class="scn" for="scn-schnell">
+          <span class="scn-radio" aria-hidden="true"></span>
+          <span class="scn-text"><span class="scn-name">⚡ Schnell, kurz &amp; sparsam</span>
+          <span class="scn-desc">Knappe Sachantworten, Definitionen, kurze Feedbacks – wenig Kontingent.</span></span>
         </label>
         <label class="scn" for="scn-logik">
-          <span class="scn-name">🧮 Mathematik &amp; Logik</span>
-          <span class="scn-desc">Nachvollziehbare Denk- und Rechenwege.</span>
+          <span class="scn-radio" aria-hidden="true"></span>
+          <span class="scn-text"><span class="scn-name">🧮 Mathematik &amp; Logik</span>
+          <span class="scn-desc">Nachvollziehbare Denk- und Rechenwege.</span></span>
         </label>
         <label class="scn" for="scn-allround">
-          <span class="scn-name">🎯 Allround-Einsatz</span>
-          <span class="scn-desc">Vielseitige Aufgaben ohne besondere Anforderung.</span>
+          <span class="scn-radio" aria-hidden="true"></span>
+          <span class="scn-text"><span class="scn-name">🎯 Allround-Einsatz</span>
+          <span class="scn-desc">Vielseitige Aufgaben ohne besondere Anforderung.</span></span>
         </label>
       </div>
     </section>
 
     <section class="panel">
-      <h2 class="panel-title">Modelle in AIS.chat <em>Stand Dezember 2026 · sortiert nach Token-Verbrauch</em></h2>
+      <h2 class="panel-title"><span class="step">2</span>Empfohlene Modelle <em class="ro">nur Anzeige · Stand Dezember 2026 · sortiert nach Token-Verbrauch</em></h2>
       <div class="model-grid">
 
-        <div class="model" data-for="kurz sparsam">
+        <div class="model" data-for="schnell">
           <div class="model-head">
             <span class="model-name">GPT-5 nano</span>
             <span class="tag tag-reas">Reasoning: Minimal</span>
@@ -446,7 +460,7 @@ h1 {
           <div class="cost" data-level="1" title="Token-Verbrauch: sehr gering"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Token-Verbrauch <b>sehr gering</b> · 0,3× (Referenz: GPT-5.6-luna = 1×)</span></div>
         </div>
 
-        <div class="model" data-for="kurz sparsam allround">
+        <div class="model" data-for="schnell allround">
           <div class="model-head">
             <span class="model-name">GPT-5.6-luna</span>
             <span class="tag tag-reas">Reasoning: Niedrig</span>
@@ -457,7 +471,7 @@ h1 {
           <div class="cost" data-level="2" title="Token-Verbrauch: gering"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Token-Verbrauch <b>gering</b> · 1× (Referenz) · guter Kompromiss aus Qualität und Verbrauch</span></div>
         </div>
 
-        <div class="model" data-for="kurz sparsam logik allround">
+        <div class="model" data-for="schnell logik allround">
           <div class="model-head">
             <span class="model-name">Gemini 3.1 Lite</span>
             <span class="pick">✓ Empfohlen</span>
@@ -479,7 +493,7 @@ h1 {
 
         <div class="model" data-for="dialog logik allround">
           <div class="model-head">
-            <span class="model-name">Claude Sonnet 5.5</span> 
+            <span class="model-name">Claude Sonnet 5.5</span>
             <span class="tag tag-new">NEU</span>
             <span class="tag tag-reas">Reasoning: Mittel</span>
             <span class="pick">✓ Empfohlen</span>
