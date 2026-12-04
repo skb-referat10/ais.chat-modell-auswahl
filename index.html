@@ -390,6 +390,10 @@ h1 {
 .model-desc{font-size:.85rem;color:var(--ink-2)}
 .cost b{font-size:.9rem}
 .cost{gap:.5rem}
+.src{display:inline-block;margin-left:.4rem;position:relative}
+.src summary{cursor:pointer;color:var(--accent);display:inline}
+.src ul{position:absolute;bottom:1.6rem;left:0;z-index:5;list-style:none;width:max-content;max-width:80vw;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 4px 16px rgba(0,0,0,.15);display:grid;gap:.3rem}
+@media (max-width:900px),(max-height:600px){.src ul{position:static;box-shadow:none;margin-top:.3rem}}
 </style>
 </head>
 <body>
@@ -479,7 +483,7 @@ h1 {
           <div class="cost" data-level="5" title="Token-Verbrauch: sehr hoch"><span class="cost-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>25,9×</b><span>sehr hoch</span></div>
         </div>
         <aside class="note">
-          <div><b>Kosten:</b> Faktor relativ zu GPT-5.6-luna (1×); Premium-Modelle gezielt einsetzen. Alle Modelle: EU-Hosting, DSGVO-konform, kein Training mit Daten. Relative Einschätzung, keine offizielle Angabe von AIS.chat.</div>
+          <div><b>Offizielle Übersicht:</b> Die aktuelle Modellliste mit Reasoning-Stufe und Kosten finden Sie direkt in AIS.chat in der Seitenleiste unter <b>„KI-Modelle“</b>. Kostenfaktor relativ zu GPT-5.6-luna (1×). Alle Modelle: EU-Hosting, DSGVO-konform, kein Training mit Daten. Die Empfehlungen sind eine pädagogische Einschätzung.</div>
         </aside>
       </div>
     </section>
@@ -487,13 +491,18 @@ h1 {
 
   <footer class="foot">
     <span>
-      Auf Basis der Variante von Martin Kurz
-      (<a href="https://github.com/mgkurz/ki-modell-auswahl" target="_blank" rel="noopener">mgkurz/ki-modell-auswahl</a>),
-      überarbeitet von Referat 10, Der Senator für Kinder und Bildung, Bremen.
+      Daten: Modellübersicht <b>„KI-Modelle“</b> in <a href="https://app.ais-chat.schule" target="_blank" rel="noopener">AIS.chat</a> (Stand 04.12.2026).
+      <details class="src"><summary>Weitere Quellen</summary>
+        <ul>
+          <li><a href="https://assets.claude.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf" target="_blank" rel="noopener">Anthropic: Claude Sonnet 4.6 System Card</a> (Thinking-Modi)</li>
+          <li><a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">Google: Gemini Developer API Pricing</a> (Gemini 3.1 Flash-Lite)</li>
+          <li><a href="https://artificialanalysis.ai/models/claude-sonnet-4-6-adaptive" target="_blank" rel="noopener">Artificial Analysis: Claude Sonnet 4.6</a></li>
+        </ul>
+      </details>
     </span>
     <span>
-      Quelle: <a href="https://app.ais-chat.schule" target="_blank" rel="noopener">app.ais-chat.schule</a>
-      · Lizenz: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+      Referat 10, Der Senator für Kinder und Bildung, Bremen · bearbeitet nach einem Werk von Martin Kurz, Hessische Lehrkräfteakademie
+      · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-SA 4.0</a>
     </span>
   </footer>
 </div>
